@@ -561,7 +561,7 @@ const packageSummaries={
 };
 const packageOptions=document.querySelector('.package-options');
 packageOptions.innerHTML=`<button class="package-option package-range" type="button" data-package="Basic" aria-haspopup="dialog">
-  <strong>Balloon décor packages</strong>
+  <strong>RivDecor customizable packages</strong>
   <span class="package-purpose">Find the right setup for your celebration</span>
   <span class="package-range-photo" aria-hidden="true">${packages.filter(p=>p.price).map(p=>`<img src="assets/${p.image}.webp" alt="" loading="lazy">`).join('')}</span>
   <span><b>Starting at $${packages[0].price}</b></span>
