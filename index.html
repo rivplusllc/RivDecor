@@ -447,6 +447,7 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 <article class="service-card"><h3>Proposals and engagements</h3><p class="service-intro">Make the moment memorable</p><figure class="service-photo service-photo-engagement"><img src="assets/styled-dinner.webp" alt="Romantic floral backdrop with green draping and an It was always you sign" loading="lazy" width="640" height="480"></figure><strong class="service-price">Quoted for your event</strong><p class="service-description">Set the scene for your proposal, engagement party, or both.</p><button class="btn btn-navy" data-service="Engagement">Plan an engagement</button></article>
 <article class="service-card"><h3>Hotel room décor</h3><p class="service-intro">A thoughtful room surprise</p><figure class="service-photo service-photo-room"><img src="assets/room-celebration.webp" alt="Hotel room decorated with silver heart balloons and personalized letters" loading="lazy" width="640" height="480"></figure><strong class="service-price">Starting at $125</strong><p class="service-description">A thoughtful room setup for a celebration or romantic surprise.</p><button class="btn btn-navy" data-service="Hotel room décor">Plan room décor</button></article>
 <article class="service-card"><h3>Celebrations</h3><p class="service-intro">Celebrate your way</p><figure class="service-photo service-photo-celebrations"><img src="assets/lauren-yacht-birthday.webp" alt="Birthday celebration with gold number balloons and a personalized photo display" loading="lazy" width="640" height="480"></figure><strong class="service-price">Quoted for your event</strong><p class="service-description">Décor for birthdays, graduations, baby showers, and other special occasions.</p><button class="btn btn-navy" data-service="Celebrations">Plan a celebration</button></article>
+<article class="service-card"><h3>Prom send-off</h3><p class="service-intro">Make an entrance to remember</p><figure class="service-photo service-photo-prom"><img src="assets/prom-statement-original.webp" alt="Green, black, and gold prom send-off with a custom banner and gold shimmer wall" loading="lazy" width="640" height="360"></figure><strong class="service-price">Quoted for your event</strong><p class="service-description">A photo-ready send-off with décor styled around your prom look.</p><button class="btn btn-navy" data-service="Prom send-off">Plan a prom send-off</button></article>
 
 
 </div><aside class="photography-banner"><div><p class="eyebrow">Photography partner offer</p><h3>Capture the celebration</h3><p>Book at least 2 hours with our photography partner and receive 1 additional hour free with a referral code.</p><p class="note">Partner availability and booking terms apply.</p></div><button class="btn btn-gold" data-service="Photography">Ask about photography</button></aside></div></div></section>
@@ -699,6 +700,7 @@ function inquiryFormData(form){
 function inquiryMessage(form){const f=inquiryFormData(form);return ['RIVDECOR event inquiry',...Array.from(new Set(f.keys())).map(key=>`${key}: ${f.getAll(key).filter(String).join(', ')||'Not provided'}`),`Inspiration photos: ${inquiryPhotos.length?inquiryPhotos.map(file=>file.name).join(', '):'None selected'}`].join('\n');}
 const personalizedPackage=packages.find(p=>p.name==='Special request');
 const occasionQuestions={
+  "Prom send-off": [["Name and prom year for signage","For example, Melissa, Class of 2027."],["Prom colors or theme","Share your outfit colors, school colors, or preferred look."]],
   "Graduation": [
     [
       "Graduate details for signage",
@@ -810,7 +812,7 @@ const turnstileSiteKey='0x4AAAAAAF5d4wBzD6zilpc8';
 function openQuote(pkg='',service=''){
 show(`<h3 id="modalTitle">Tell us about your event</h3><p>Explore the steps at your own pace. Fields marked * must be completed before sending your inquiry.</p><form class="quote-form" id="quoteForm"><section><h4>Event details</h4>
 <fieldset><legend>Event essentials</legend><div class="form-fields" id="personalizedEventType"></div></fieldset><fieldset><legend>Your event</legend><div class="form-fields">
-${inquirySelect('Event type','Event type',['Birthday party','Engagement','Graduation','Baby shower','Hotel room décor','Dinner party / table setup','Intimate wedding reception (fewer than 50 guests)','Other'])}
+${inquirySelect('Event type','Event type',['Birthday party','Engagement','Graduation','Prom send-off','Baby shower','Hotel room décor','Dinner party / table setup','Intimate wedding reception (fewer than 50 guests)','Other'])}
 <label>Event date *<input type="date" name="Event date" required></label>
 <label>Event city *<input name="Event city" required maxlength="100"></label>
 <label>Event state *<input name="Event state" required maxlength="50" value="FL"></label>
@@ -1223,7 +1225,7 @@ let widgetId, token='', sending=false, sent=false;
 
 // Service selection reuses the same conditional event questions.
 if(service){
-  const eventMap={'Celebrations':'','Engagement':'Engagement','Hotel room décor':'Hotel room décor','Dinner party / table setup':'Dinner party / table setup'};
+  const eventMap={'Prom send-off':'Prom send-off','Celebrations':'','Engagement':'Engagement','Hotel room décor':'Hotel room décor','Dinner party / table setup':'Dinner party / table setup'};
   eventType.value=eventMap[service]??'Other';
   const selectedService=[...form.querySelectorAll('input[name="Services of interest"]')].find(input=>input.value===service);
   if(selectedService)selectedService.checked=true;
