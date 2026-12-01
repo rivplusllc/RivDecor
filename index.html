@@ -398,6 +398,15 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 .package-options>.service-card .btn{width:100%;padding-inline:10px}
 .package-options>.service-card#services{scroll-margin-top:150px}
 
+
+/* One entry point opens all three balloon packages for comparison. */
+.package-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.package-range-photo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;aspect-ratio:4/3;background:#eee8dd;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.package-range-photo img{width:100%;height:100%!important;aspect-ratio:auto;object-fit:contain;padding:3px;border-radius:0}
+.package-range>.package-summary{display:block;line-height:1.55;margin:14px 0 20px}
+@media(max-width:900px){.package-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.package-options{grid-template-columns:1fr}}
+
 </style></head><body><a class="skip-link" href="#home">Skip to main content</a>
 <header class="header"><div class="service-strip"><span style="color:#f1cd75">Balloon décor and event styling</span><span class="service-strip-divider" aria-hidden="true">·</span><span>Serving Miami-Dade, Broward, and Palm Beach counties</span></div><div class="shell nav"><div class="nav-brand"><a href="#home" class="logo" aria-label="RIVDECOR home"><img class="brand-logo" src="assets/rivdecor-wordmark.png" alt="RIVDECOR"></a></div><button class="menu" aria-label="Toggle navigation" aria-expanded="false" id="menu">☰</button><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#packages">Celebrations</a><a href="#reviews">Reviews</a><a href="#faq">FAQs</a><a href="#booking" class="btn btn-gold" id="navQuoteLink">Request a quote</a></nav></div></header>
 <main><section class="shell hero" id="home"><h1 class="hero-title">Good times deserve<br><em>a great backdrop</em></h1><div class="hero-content"><p class="hero-starting-price">Packages starting at $175.</p><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><button class="btn btn-navy" type="button" data-inquire>Request a quote</button><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure></section>
@@ -551,7 +560,14 @@ const packageSummaries={
   Statement:['10 × 10 ft backdrop', '12 ft balloon garland wall', 'One custom 2 × 8 ft banner'],
 };
 const packageOptions=document.querySelector('.package-options');
-packageOptions.innerHTML=packages.map(p=>`
+packageOptions.innerHTML=`<button class="package-option package-range" type="button" data-package="Basic" aria-haspopup="dialog">
+  <strong>Balloon décor packages</strong>
+  <span class="package-purpose">Find the right setup for your celebration</span>
+  <span class="package-range-photo" aria-hidden="true">${packages.filter(p=>p.price).map(p=>`<img src="assets/${p.image}.webp" alt="" loading="lazy">`).join('')}</span>
+  <span><b>Starting at $${packages[0].price}</b></span>
+  <span class="package-summary">Explore three options and compare what’s included.</span>
+  <span class="package-action">Explore packages</span>
+</button>`+packages.filter(p=>!p.price).map(p=>`
   <button class="package-option" type="button" data-package="${p.name}" ${p.name==='Special request'?'id="booking"':''}>
     <strong>${p.name}</strong>
     <span class="package-purpose">${p.summary||'<b class="special-request-question">Have something different in mind?</b>'}</span>
