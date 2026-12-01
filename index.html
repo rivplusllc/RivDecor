@@ -384,7 +384,6 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 <article class="service-card"><h3>Hotel room décor</h3><p>A thoughtful room setup for a celebration or romantic surprise.</p><button class="btn btn-navy" data-service="Hotel room décor">Plan room décor</button></article>
 <article class="service-card"><h3>Dinner and table styling</h3><p>Place settings, centerpieces, and details for a welcoming table.</p><button class="btn btn-navy" data-service="Dinner party / table setup">Style a table</button></article>
 <article class="service-card"><h3>Custom signage</h3><p>Welcome boards, banners, and signs designed for your occasion.</p><button class="btn btn-navy" data-service="Custom signage">Request signage</button></article>
-<article class="service-card"><h3>Setup-only services</h3><p>Have your own décor? Tell us what needs setting up so we can quote the work.</p><button class="btn btn-navy" data-service="Setup-only services">Request setup</button></article>
 <article class="service-card partner-card"><h3>Photography partner offer</h3><p>Book at least 2 hours with our photography partner and receive 1 additional hour free with a referral code.</p><p class="note">Partner availability and booking terms apply.</p><button class="btn btn-gold" data-service="Photography">Ask about photography</button></article>
 </div></div></section>
 <section class="section extras" id="add-ons"><div class="shell"><div class="heading"><h2>Make it <span class="packages-title-accent">yours</span></h2><p>Optional add-ons are quoted separately. Photos show examples of our event styling.</p></div><div class="visual-addons" id="visualAddons"></div></div></section>
@@ -606,7 +605,7 @@ const inquiryAddOns=[
   'Shimmer wall (gold, 6 ft × 4 ft)'
 ].sort((a,b)=>a.localeCompare(b,'en'));
 inquiryAddOns.push('Not sure — I’d love recommendations');
-const inquiryServices=['Setup-only services','Custom signage','Custom event stationery (invitations, menus, and more)','Photography'];
+const inquiryServices=['Custom signage','Custom event stationery (invitations, menus, and more)','Photography'];
 function inquirySelect(label,name,options,required=true){return `<label>${label}${required?' *':''}<select name="${name}" ${required?'required':''}><option value="">Please choose</option>${options.map(o=>`<option>${o}</option>`).join('')}</select></label>`;}
 let inquiryPhotos=[],inquiryPhotoUrls=[];
 function clearInquiryPhotos(){inquiryPhotoUrls.forEach(url=>URL.revokeObjectURL(url));inquiryPhotoUrls=[];inquiryPhotos=[];}
