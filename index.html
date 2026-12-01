@@ -759,7 +759,7 @@ const sharedStylingOptions=['Photo backdrop','Welcome display or signage','Table
 const basinEndpoint='https://usebasin.com/f/5eb36457b7a6';
 const turnstileSiteKey='0x4AAAAAAF5d4wBzD6zilpc8';
 function openQuote(pkg='',service=''){
-show(`<h3 id="modalTitle">Tell us about your event</h3><p>Fields marked * are required. Share what you know now. Optional details can be discussed with your quote.</p><form class="quote-form" id="quoteForm"><section><h4>Event details</h4>
+show(`<h3 id="modalTitle">Tell us about your event</h3><p>Explore the steps at your own pace. Fields marked * must be completed before sending your inquiry.</p><form class="quote-form" id="quoteForm"><section><h4>Event details</h4>
 <fieldset><legend>Event essentials</legend><div class="form-fields" id="personalizedEventType"></div></fieldset><fieldset><legend>Your event</legend><div class="form-fields">
 ${inquirySelect('Event type','Event type',['Birthday party','Engagement','Graduation','Baby shower','Hotel room décor','Dinner party / table setup','Intimate wedding reception (fewer than 50 guests)','Other'])}
 <label>Event date *<input type="date" name="Event date" required></label>
@@ -1209,7 +1209,7 @@ function goToStep(index,focus=true){
   wizardPanels.forEach((panel,i)=>panel.hidden=i!==index);
   progress.querySelector('progress').value=index+1;
   progress.querySelector('#wizardStatus').textContent='Step '+(index+1)+' of 5 · '+['Event details','Package and budget','Styling preferences','Contact details','Review and send'][index];
-  progress.querySelectorAll('[data-step]').forEach((button,i)=>{button.setAttribute('aria-current',i===index?'step':'false');button.disabled=i>index;});
+  progress.querySelectorAll('[data-step]').forEach((button,i)=>{button.setAttribute('aria-current',i===index?'step':'false');button.disabled=false;});
   $('#wizardBack').hidden=index===0;$('#wizardNext').textContent=index===3?'Review my inquiry':'Continue';
   serviceSummary.hidden=!quotePackageSection.hidden;
   if(focus){$('#modal .dialog').scrollTop=0;const heading=index===4?review.querySelector('h4'):wizardPanels[index].querySelector('h4');heading.tabIndex=-1;heading.focus();}
@@ -1220,9 +1220,9 @@ function validatePanel(panel){
   for(let node=invalid.parentElement;node&&node!==panel;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
   invalid.reportValidity();return false;
 }
-$('#wizardNext').onclick=()=>{if(!validatePanel(wizardPanels[wizardStep]))return;if(wizardStep===3)form.requestSubmit();else goToStep(wizardStep+1);};
+$('#wizardNext').onclick=()=>{if(wizardStep===3)form.requestSubmit();else goToStep(wizardStep+1);};
 $('#wizardBack').onclick=()=>goToStep(Math.max(0,wizardStep-1));
-progress.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>goToStep(Number(button.dataset.step)));
+progress.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{const step=Number(button.dataset.step);if(step===4)form.requestSubmit();else goToStep(step);});
 form.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'){event.preventDefault();$('#wizardNext').click();}});
 goToStep(0,false);
 
@@ -1232,7 +1232,6 @@ function updateSendButton(){
 
 form.onsubmit=e=>{
   e.preventDefault();
-  for(let i=0;i<wizardPanels.length;i++){goToStep(i,false);if(!validatePanel(wizardPanels[i])){goToStep(i);return;}}
   goToStep(4);
   summary.textContent=inquiryMessage(form);
   textFallback.href=`sms:+17867911833?body=${encodeURIComponent(summary.textContent)}`;
@@ -1280,6 +1279,15 @@ editInquiry.onclick=()=>{
 
 sendInquiry.onclick=async()=>{
   if(!token||sending||sent)return;
+  for(let i=0;i<wizardPanels.length;i++){
+    const invalid=[...wizardPanels[i].querySelectorAll('input,select,textarea')].find(input=>!input.disabled&&!input.checkValidity());
+    if(invalid){
+      goToStep(i);
+      progress.querySelector('#wizardStatus').textContent='Please complete the required details in this step before sending.';
+      validatePanel(wizardPanels[i]);
+      return;
+    }
+  }
   const data=inquiryFormData(form);
   data.set('email',data.get('Email address'));
   data.set('cf-turnstile-response',token);
