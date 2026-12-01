@@ -580,7 +580,9 @@ packageOptions.innerHTML=`<button class="package-option package-range" type="but
 const occasionBlock=document.querySelector('#services');
 const occasionCards=[...occasionBlock.querySelectorAll('.service-card')];
 occasionCards[0].id='services';
-packageOptions.append(...occasionCards);
+const celebrationCard=occasionCards.find(card=>card.querySelector('[data-service="Celebrations"]'));
+const specialRequestCard=packageOptions.querySelector('[data-package="Special request"]');
+packageOptions.append(celebrationCard,...occasionCards.filter(card=>card!==celebrationCard),specialRequestCard);
 occasionBlock.replaceWith(occasionBlock.querySelector('.photography-banner'));
 packageOptions.addEventListener('click',event=>{
   const card=event.target.closest('.package-option');
