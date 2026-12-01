@@ -650,6 +650,7 @@ const packageSummaries={
   Signature:['6.5 ft circular arch', '8 ft curved balloon garland', 'One standard LED sign'],
 };
 const packageOptions=document.querySelector('.package-options');
+packageOptions.id='booking';
 packageOptions.innerHTML=`<button class="package-option package-range" type="button" data-package="Basic" aria-haspopup="dialog">
   <strong>Customizable packages</strong>
   <span class="package-purpose">Find the right setup for your celebration</span>
@@ -657,22 +658,13 @@ packageOptions.innerHTML=`<button class="package-option package-range" type="but
   <span><b>Starting at $${packages[0].price}</b></span>
   <span class="package-summary">Explore two options and compare what’s included.</span>
   <span class="package-action">Explore packages</span>
-</button>`+packages.filter(p=>!p.price).map(p=>`
-  <button class="package-option" type="button" data-package="${p.name}" ${p.name==='Special request'?'id="booking"':''}>
-    <strong>${p.name}</strong>
-    <span class="package-purpose">${p.summary||'<b class="special-request-question">Have something different in mind?</b>'}</span>
-    <span class="special-request-photos"><img src="assets/${p.image}.webp" alt="Teddy bear backdrop with pink and white florals" loading="lazy"><img src="assets/lauren-yacht-birthday.webp" alt="Gold birthday balloons and a personalized photo display" loading="lazy"></span>
-    <span>${p.price?'<b>Starting at $'+p.price+'</b>':'<b>Priced to your vision</b>'}</span>
-    ${p.price?`<span class="package-summary">${packageSummaries[p.name].map((item,index)=>`<span><span aria-hidden="true">${packageSummaryIcons[index]}</span> <b>${packageSummaryLabels[index]}:</b> ${item}</span>`).join('')}</span>`:'<span class="package-summary special-request-summary">Share an inspiration photo or tell us what you&#8217;re envisioning.</span>'}
-    ${p.bestFor?`<span class="package-fit">${p.bestFor}</span>`:""}<span class="package-action${p.price ? "" : " btn btn-navy"}">${p.price?p.name+' package details':'Request a quote'}</span>
-  </button>`).join('');
+</button>`;
 // Show packages and occasion services as one continuous Celebrations grid.
 const occasionBlock=document.querySelector('#services');
 const occasionCards=[...occasionBlock.querySelectorAll('.service-card')];
 occasionCards[0].id='services';
 const celebrationCard=occasionCards.find(card=>card.querySelector('[data-service="Celebrations"]'));
-const specialRequestCard=packageOptions.querySelector('[data-package="Special request"]');
-packageOptions.append(celebrationCard,...occasionCards.filter(card=>card!==celebrationCard),specialRequestCard);
+packageOptions.append(celebrationCard,...occasionCards.filter(card=>card!==celebrationCard));
 const alphabeticalCards=[...packageOptions.children].sort((a,b)=>{
   const title=card=>(card.querySelector('h3')||card.querySelector(':scope > strong')).textContent.trim();
   return title(a).localeCompare(title(b),'en');
