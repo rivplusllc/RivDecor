@@ -401,8 +401,8 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 
 /* One entry point opens all three balloon packages for comparison. */
 .package-options{grid-template-columns:repeat(3,minmax(0,1fr))}
-.package-range-photo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;aspect-ratio:4/3;background:#eee8dd;border-radius:8px;overflow:hidden;margin-bottom:12px}
-.package-range-photo img{width:100%;height:100%!important;aspect-ratio:auto;object-fit:contain;padding:3px;border-radius:0}
+.package-range-photo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:4px;padding:6px;width:100%;aspect-ratio:4/3;background:#eee8dd;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.package-option .package-range-photo img{display:block;width:100%;height:auto!important;aspect-ratio:1;object-fit:cover;object-position:center;padding:0;border-radius:4px}
 .package-range>.package-summary{display:block;line-height:1.55;margin:14px 0 20px}
 @media(max-width:900px){.package-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.package-options{grid-template-columns:1fr}}
