@@ -239,7 +239,7 @@ h1,h2,h3,.quote-form legend,.review-card blockquote{font-family:var(--font-headi
 .package-summary{display:grid;gap:4px;text-align:left;font-size:.9rem;line-height:1.4;margin:2px 0 8px}
 .dialog:has(.package-comparison){width:min(100%,1000px)}
 .package-comparison{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.compare-row{display:grid;grid-template-columns:minmax(105px,.65fr) repeat(3,minmax(0,1fr))}
+.compare-row{display:grid;grid-template-columns:minmax(105px,.65fr) repeat(2,minmax(0,1fr))}
 .compare-row+.compare-row{border-top:1px solid var(--line)}
 .compare-row>*{margin:0;padding:12px;min-width:0;overflow-wrap:anywhere}
 .compare-head,.compare-row h4{background:var(--ivory)}
@@ -300,7 +300,7 @@ html{font-size:112.5%}
 @media(max-width:650px){
 .dialog .desktop-package-comparison{display:none}
 .phone-packages{display:block}
-.phone-package-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:12px 0}
+.phone-package-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:12px 0}
 .phone-package-tabs button{font-family:inherit;font-size:.78rem;font-weight:700;color:var(--navy);background:var(--paper);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px}
 .phone-package-tabs button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
 .phone-packages h4,.phone-packages h4+p{margin:8px 0}
@@ -399,9 +399,9 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 .package-options>.service-card#services{scroll-margin-top:150px}
 
 
-/* One entry point opens all three balloon packages for comparison. */
+/* One entry point opens both balloon packages for comparison. */
 .package-options{grid-template-columns:repeat(3,minmax(0,1fr))}
-.package-range-photo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:4px;padding:6px;width:100%;aspect-ratio:4/3;background:#eee8dd;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.package-range-photo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:4px;padding:6px;width:100%;aspect-ratio:4/3;background:#eee8dd;border-radius:8px;overflow:hidden;margin-bottom:12px}
 .package-option .package-range-photo img{display:block;width:100%;height:auto!important;aspect-ratio:1;object-fit:cover;object-position:center;padding:0;border-radius:4px}
 .package-range>.package-summary{display:block;line-height:1.55;margin:14px 0 20px}
 @media(max-width:900px){.package-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -443,7 +443,7 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 <main><section class="shell hero" id="home"><h1 class="hero-title">Good times deserve<br><em>a great backdrop</em></h1><div class="hero-content"><p class="hero-starting-price">Packages starting at $175.</p><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><button class="btn btn-navy" type="button" data-inquire>Request a quote</button><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure></section>
 <template id="rivdecor-homepage-montage" data-name="RIVDECOR homepage montage"><div class="hero-gallery hero-video homepage-montage" id="event-videos"><video poster="assets/rivdecor-montage-wide-opening.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="RivDecor event décor montage and booking message"><source src="assets/rivdecor-montage-clip5-90.mp4" type="video/mp4">Your browser does not support video playback.</video></div></template>
 
-<section class="section" id="packages" aria-labelledby="celebrations-title"><div class="shell"><div class="heading"><h2 id="celebrations-title"><span class="packages-title-accent">Celebrations</span></h2><p class="packages-intro">Choose a package or explore styling for your occasion. Add-ons are available for all packages.</p></div><div class="package-options" aria-label="Décor packages"></div><p class="center note"><strong>All three package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>Outdoor setups have an additional $100 fee.<br>Final pricing varies by event details, add-ons, and travel.</strong></p><div class="combined-services" id="services"><div class="service-grid">
+<section class="section" id="packages" aria-labelledby="celebrations-title"><div class="shell"><div class="heading"><h2 id="celebrations-title"><span class="packages-title-accent">Celebrations</span></h2><p class="packages-intro">Choose a package or explore styling for your occasion. Add-ons are available for all packages.</p></div><div class="package-options" aria-label="Décor packages"></div><p class="center note"><strong>Both package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>Outdoor setups have an additional $100 fee.<br>Final pricing varies by event details, add-ons, and travel.</strong></p><div class="combined-services" id="services"><div class="service-grid">
 <article class="service-card"><h3>Proposals and engagements</h3><p class="service-intro">Make the moment memorable</p><figure class="service-photo service-photo-engagement"><img src="assets/styled-dinner.webp" alt="Romantic floral backdrop with green draping and an It was always you sign" loading="lazy" width="640" height="480"></figure><strong class="service-price">Quoted for your event</strong><p class="service-description">Set the scene for your proposal, engagement party, or both.</p><button class="btn btn-navy" data-service="Engagement">Plan an engagement</button></article>
 <article class="service-card"><h3>Hotel room décor</h3><p class="service-intro">A thoughtful room surprise</p><figure class="service-photo service-photo-room"><img src="assets/room-celebration.webp" alt="Hotel room decorated with silver heart balloons and personalized letters" loading="lazy" width="640" height="480"></figure><strong class="service-price">Starting at $125</strong><p class="service-description">A thoughtful room setup for a celebration or romantic surprise.</p><button class="btn btn-navy" data-service="Hotel room décor">Plan room décor</button></article>
 <article class="service-card"><h3>Celebrations</h3><p class="service-intro">Celebrate your way</p><figure class="service-photo service-photo-celebrations"><img src="assets/lauren-yacht-birthday.webp" alt="Birthday celebration with gold number balloons and a personalized photo display" loading="lazy" width="640" height="480"></figure><strong class="service-price">Quoted for your event</strong><p class="service-description">Décor for birthdays, graduations, baby showers, and other special occasions.</p><button class="btn btn-navy" data-service="Celebrations">Plan a celebration</button></article>
@@ -560,12 +560,6 @@ const packages=[
     balloons:['8 ft curved balloon garland','One matching balloon cluster'],
     signs:['One standard LED sign'],
     pickup:'Professional setup and rental pickup included'},
-  {name:'Statement',bestFor:'Best for a larger celebration centerpiece',summary:'A layered statement backdrop',price:575,image:'statement-red-gold',
-    setup:['10 × 10 ft backdrop frame','Gold shimmer wall'],
-    balloons:['12 ft balloon garland wall'],
-    signs:['One custom 2 × 8 ft banner'],
-
-    pickup:'Professional setup and rental pickup included'},
   {name:'Special request',image:'teddy-bear-clean'},
 ];
 photoAlt["cylinder-stands"]="Three white cylinder display stands with desserts";
@@ -578,7 +572,7 @@ if(e.key==='Tab'){
   if(e.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){e.preventDefault();last?.focus()}
   else if(!e.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){e.preventDefault();first?.focus()}
 }});
-const sharedPackageNote='All three package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>Outdoor setups have an additional $100 fee.<br>Final pricing varies by event details, add-ons, and travel.';
+const sharedPackageNote='Both package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>Outdoor setups have an additional $100 fee.<br>Final pricing varies by event details, add-ons, and travel.';
 const comparisonRows=[
   ['Display rentals','setup'],
   ['Signs','signs'],
@@ -589,7 +583,6 @@ const packageSummaryLabels=['Base','Garland','Sign'];
 const packageSummaries={
   Basic:['4.5 ft easel', '6 ft half balloon garland', 'One custom 20″ × 30″ board'],
   Signature:['6.5 ft circular arch', '8 ft curved balloon garland', 'One standard LED sign'],
-  Statement:['10 × 10 ft backdrop', '12 ft balloon garland wall', 'One custom 2 × 8 ft banner'],
 };
 const packageOptions=document.querySelector('.package-options');
 packageOptions.innerHTML=`<button class="package-option package-range" type="button" data-package="Basic" aria-haspopup="dialog">
@@ -597,7 +590,7 @@ packageOptions.innerHTML=`<button class="package-option package-range" type="but
   <span class="package-purpose">Find the right setup for your celebration</span>
   <span class="package-range-photo">${packages.filter(p=>p.price).map(p=>`<span class="package-preview-item"><span class="package-preview-label">${p.name}</span><img src="assets/${p.image}.webp" alt="" loading="lazy"></span>`).join('')}</span>
   <span><b>Starting at $${packages[0].price}</b></span>
-  <span class="package-summary">Explore three options and compare what’s included.</span>
+  <span class="package-summary">Explore two options and compare what’s included.</span>
   <span class="package-action">Explore packages</span>
 </button>`+packages.filter(p=>!p.price).map(p=>`
   <button class="package-option" type="button" data-package="${p.name}" ${p.name==='Special request'?'id="booking"':''}>
@@ -642,7 +635,7 @@ packageOptions.addEventListener('click',event=>{
         <button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button>
         <details><summary>See all inclusions</summary><ul>${[...comparisonRows.flatMap(([,key])=>option[key]||[])].map(item=>`<li>${item}</li>`).join('')}</ul></details>
       </section>`).join('')}
-      <p class="note">All three packages include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</p>
+      <p class="note">Both packages include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</p>
     </div>
     <div class="package-comparison desktop-package-comparison">
       <div class="compare-row compare-head"><strong>Package</strong>${options.map(option=>`<div class="${option===pkg?'compare-selected':''}"><strong>${option.name}</strong><b class="comparison-header-price">Starting at $${option.price}</b><span class="package-purpose">${option.summary}</span></div>`).join('')}</div>
@@ -656,8 +649,8 @@ packageOptions.addEventListener('click',event=>{
           </div>`;
         }).join('')}
       </section>`).join('')}
-      <div class="comparison-inclusions"><strong>All three packages include</strong> design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</div>
-    </div><p class="note"><strong>${sharedPackageNote.replace('All three package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>','')}</strong></p>`);
+      <div class="comparison-inclusions"><strong>Both packages include</strong> design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</div>
+    </div><p class="note"><strong>${sharedPackageNote.replace('Both package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>','')}</strong></p>`);
   const phonePackages=modal.querySelector('.phone-packages');
   phonePackages.addEventListener('click',event=>{
     const selected=event.target.closest('[data-phone-package]');
@@ -1002,7 +995,6 @@ const packageAddOnLabels=[...form.querySelectorAll('input[name="Popular add-ons"
 const includedAddOnsByPackage={
   Basic:{'Balloon garland':'Included'},
   Signature:{'Balloon garland':'Included','Additional backdrop or arch stand rental':'Included'},
-  Statement:{'Balloon garland':'Included','Additional backdrop or arch stand rental':'Included'},
 };
 const personalizedBuilder=$('#personalizedBuilder');
 const inquiryExtras=$('#inquiryExtras');
