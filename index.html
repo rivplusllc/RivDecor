@@ -684,6 +684,7 @@ packageOptions.addEventListener('click',event=>{
     ['Package photo',option=>[`<img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">`]],
     ...comparisonRows.map(([label,key])=>[label,option=>option[key]||[]]),
 
+    ['Popular add-ons',()=>['Decorative foil balloons (quoted separately)']],
     ['Request a quote',option=>[`<button class="btn btn-navy" type="button" data-compare-quote="${option.name}">Request ${option.name} quote</button>`]],
   ];
   show(`<h3 id="modalTitle">Compare packages</h3>
@@ -695,7 +696,7 @@ packageOptions.addEventListener('click',event=>{
         <img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">
         <ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}</ul>
         <button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button>
-        <details><summary>See all inclusions</summary><ul>${[...comparisonRows.flatMap(([,key])=>option[key]||[])].map(item=>`<li>${item}</li>`).join('')}</ul></details>
+        <details><summary>See all inclusions</summary><ul>${[...comparisonRows.flatMap(([,key])=>option[key]||[])].map(item=>`<li>${item}</li>`).join('')}</ul></details><p class="note"><b>Popular add-ons:</b> Decorative foil balloons (quoted separately).</p>
       </section>`).join('')}
       <p class="note">Both packages include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</p>
     </div>
