@@ -756,10 +756,10 @@ packageOptions.addEventListener('click',event=>{
     ['Package photo',option=>[`<img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">`]],
     ...comparisonRows.map(([label,key])=>[label,option=>option[key]||[]]),
 
-    ['Popular add-ons',()=>['Decorative foil balloons (quoted separately)']],
+    ['Optional add-ons (additional cost)',()=>['Decorative foil balloons — priced separately']],
     ['Request a quote',option=>[`<button class="btn btn-navy" type="button" data-compare-quote="${option.name}">Request ${option.name} quote</button>`]],
   ];
-  show(`<h3 id="modalTitle">Compare packages</h3>
+  show(`<h3 id="modalTitle">Compare packages</h3><p class="comparison-price-clarity"><strong>Included in the starting price:</strong> the display rentals, signs, and balloon décor listed for each package.<br><strong>Optional add-ons are an additional cost.</strong></p>
     <p class="desktop-package-comparison"><b>${pkg.name}</b> is highlighted.</p><p class="desktop-package-comparison"><button class="btn btn-navy" type="button" data-compare-quote="${pkg.name}">Request ${pkg.name} quote</button></p>
     <div class="phone-packages">
       <nav class="phone-package-tabs" aria-label="Choose a package">${options.map(option=>`<button type="button" data-phone-package="${option.name}" aria-pressed="${option===pkg}">${option.name}</button>`).join('')}</nav>
@@ -768,7 +768,7 @@ packageOptions.addEventListener('click',event=>{
         <img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">
         <ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}</ul>
         <button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button>
-        <details><summary>See all inclusions</summary><ul>${[...comparisonRows.flatMap(([,key])=>option[key]||[])].map(item=>`<li>${item}</li>`).join('')}</ul></details><p class="note"><b>Popular add-ons:</b> Decorative foil balloons (quoted separately).</p>
+        <details><summary>See all inclusions</summary><ul>${[...comparisonRows.flatMap(([,key])=>option[key]||[])].map(item=>`<li>${item}</li>`).join('')}</ul></details><p class="note"><b>Optional add-ons — additional cost:</b> Decorative foil balloons are priced separately.</p>
       </section>`).join('')}
       <p class="note">Both packages include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</p>
     </div>
@@ -784,7 +784,7 @@ packageOptions.addEventListener('click',event=>{
           </div>`;
         }).join('')}
       </section>`).join('')}
-      <div class="comparison-inclusions"><strong>Both packages include</strong> design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.</div>
+      <div class="comparison-inclusions"><strong>Both package prices also include</strong> design preparation, up to 3 standard balloon colors, professional setup, and rental pickup. <strong>Optional add-ons cost extra.</strong></div>
     </div><p class="note"><strong>${sharedPackageNote.replace('Both package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>','')}</strong></p>`);
   const phonePackages=modal.querySelector('.phone-packages');
   phonePackages.addEventListener('click',event=>{
