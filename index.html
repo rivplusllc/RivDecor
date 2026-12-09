@@ -689,7 +689,7 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 
 
 /* Professional editorial cards: clear images and solid ivory content. */
-#packages .package-options>button{display:grid;grid-row:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:220px auto auto auto 0 auto;min-height:0;padding:16px;gap:10px;background:#fffaf1;color:var(--navy);border:1px solid #092e4d26;border-radius:16px;box-shadow:0 4px 16px #092e4d0c;text-align:left}
+#packages .package-options>button{display:grid;grid-row:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:220px auto auto auto 0 auto;min-height:0;padding:16px;gap:10px;background:#fffaf1;color:var(--navy);border:1px solid var(--navy);border-radius:16px;box-shadow:0 4px 16px #092e4d0c;text-align:left}
 #packages .package-options>button::before{display:none}
 #packages .package-options>button>.package-range-photo,#packages .package-options>button>.service-photo{position:relative;inset:auto;grid-row:1;z-index:0;width:100%;height:220px;aspect-ratio:auto;margin:0;padding:0;overflow:hidden;border-radius:10px;background:#eee8dd}
 #packages .package-options>button>.package-range-photo img,#packages .package-options>button>.service-photo img{display:block;width:100%;height:100%!important;object-fit:contain;object-position:center;aspect-ratio:auto;padding:0}
@@ -700,7 +700,7 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 #packages .package-options>button .service-description small{color:#526170;font-size:.75rem;line-height:1.5}
 #packages .package-options>button>.photography-brand{padding:24px;background:var(--navy)}
 #packages .package-options>button>.photography-brand img{object-fit:contain}
-#packages .package-options>button.package-range{border:2px solid var(--gold)}
+#packages .package-options>button:first-child,#packages .package-options>button:last-child{border:2px solid var(--gold)}
 @media(max-width:650px){#packages .package-options>button{grid-template-rows:210px auto auto auto 0 auto;padding:14px;gap:10px}#packages .package-options>button>.package-range-photo,#packages .package-options>button>.service-photo{height:210px}#packages .package-options>button>.service-card-title,#packages .package-options>button>strong:first-child{font-size:1.5rem}}
 
 </style></head><body><a class="skip-link" href="#home">Skip to main content</a>
