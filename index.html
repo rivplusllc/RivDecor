@@ -687,6 +687,22 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
  .package-options>.package-option>.package-action,.package-options>button.service-card>.btn{min-height:48px}
 }
 
+
+/* Professional editorial cards: clear images and solid ivory content. */
+#packages .package-options>button{display:grid;grid-row:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:220px minmax(2.5em,auto) minmax(3.2em,auto) auto minmax(10px,1fr) auto;min-height:0;padding:16px;gap:14px;background:#fffaf1;color:var(--navy);border:1px solid #092e4d26;border-radius:16px;box-shadow:0 4px 16px #092e4d0c;text-align:left}
+#packages .package-options>button::before{display:none}
+#packages .package-options>button>.package-range-photo,#packages .package-options>button>.service-photo{position:relative;inset:auto;grid-row:1;z-index:0;width:100%;height:220px;aspect-ratio:auto;margin:0;padding:0;overflow:hidden;border-radius:10px;background:#eee8dd}
+#packages .package-options>button>.package-range-photo img,#packages .package-options>button>.service-photo img{display:block;width:100%;height:100%!important;object-fit:contain;object-position:center;aspect-ratio:auto;padding:0}
+#packages .package-options>button>strong:first-child,#packages .package-options>button>.service-card-title{grid-row:2;min-height:0;display:block;font-family:var(--font-heading);font-size:1.4rem;line-height:1.2;font-weight:700;color:var(--navy);text-shadow:none;margin:0;align-self:center}
+#packages .package-options>button>.package-summary,#packages .package-options>button>.service-description{grid-row:3;min-height:0;white-space:normal;color:var(--navy);font-size:.875rem;line-height:1.6;font-weight:400;text-shadow:none;margin:0}
+#packages .package-options>button>.package-starting-price,#packages .package-options>button>.service-price,#packages .package-options>button>.package-starting-price>b{grid-row:4;margin:0;color:#8b5d08;font-size:1rem;font-weight:700;line-height:1.5;text-shadow:none}
+#packages .package-options>button>.package-action,#packages .package-options>button>.btn{grid-row:6;margin:0;width:100%;min-height:48px;align-self:end;color:var(--navy);text-shadow:none}
+#packages .package-options>button .service-description small{color:#526170;font-size:.75rem;line-height:1.5}
+#packages .package-options>button>.photography-brand{padding:24px;background:var(--navy)}
+#packages .package-options>button>.photography-brand img{object-fit:contain}
+#packages .package-options>button.package-range{border:2px solid var(--gold)}
+@media(max-width:650px){#packages .package-options>button{grid-template-rows:210px auto auto auto minmax(6px,1fr) auto;padding:14px;gap:14px}#packages .package-options>button>.package-range-photo,#packages .package-options>button>.service-photo{height:210px}#packages .package-options>button>.service-card-title,#packages .package-options>button>strong:first-child{font-size:1.5rem}}
+
 </style></head><body><a class="skip-link" href="#home">Skip to main content</a>
 <header class="header"><div class="service-strip"><span style="color:#f1cd75">Balloon décor and event styling</span><span class="service-strip-divider" aria-hidden="true">·</span><span>Serving Miami-Dade, Broward, and Palm Beach counties</span></div><div class="shell nav"><div class="nav-brand"><a href="#home" class="logo" aria-label="RIVDECOR home"><img class="brand-logo" src="assets/rivdecor-wordmark.png" alt="RIVDECOR"></a></div><button class="menu" aria-label="Toggle navigation" aria-expanded="false" id="menu">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="btn btn-gold">Home</a><a href="#packages" class="btn btn-gold">Packages</a><a href="#reviews" class="btn btn-gold">Reviews</a><a href="#faq" class="btn btn-gold">FAQs</a><a href="#booking" class="btn btn-gold" id="navQuoteLink">Request a quote</a></nav></div></header>
 <div class="mobile-content"><main><section class="shell hero" id="home"><h1 class="hero-title">Good times deserve <em>great backdrops</em></h1><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure><div class="hero-content"><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div></section>
@@ -699,7 +715,7 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 <article class="service-card"><h3>Prom send-off</h3><figure class="service-photo service-photo-prom"><img src="assets/prom-statement-original.webp" alt="Green, black, and gold prom send-off with a custom banner and gold shimmer wall" loading="lazy" width="640" height="360"></figure><strong class="service-price">Quoted for your event</strong><p class="service-description">A photo-ready start to your prom night.</p><button class="btn btn-navy" data-service="Prom send-off">Request a quote for prom send-off</button></article>
 
 
-</div><article class="photography-card"><h3>Photography</h3><strong class="service-price">1 additional hour free</strong><p class="service-description">Book 2+ hours. Get 1 extra hour free.<small>Referral code required. Partner availability and terms apply.</small></p><button class="btn btn-navy" data-service="Photography">Request a quote for photography</button></article></div></div></section>
+</div><article class="photography-card"><h3>Photography</h3><div class="service-photo photography-brand"><img src="assets/rivdecor-wordmark.png" alt="RivDecor photography partner offer" loading="lazy" width="640" height="360"></div><strong class="service-price">1 additional hour free</strong><p class="service-description">Book 2+ hours. Get 1 extra hour free.<small>Referral code required. Partner availability and terms apply.</small></p><button class="btn btn-navy" data-service="Photography">Request a quote for photography</button></article></div></div></section>
 <section class="section" id="how-it-works"><div class="shell"><div class="heading"><h2>How it <span class="packages-title-accent">works</span></h2></div><ol class="booking-steps"><li><h3>Share your plans</h3><p>Choose a package or service and tell us about your event.</p></li><li><h3>Receive your quote</h3><p>We’ll respond within two business days to discuss availability, details, and pricing.</p></li><li><h3>Reserve your date</h3><p>Once availability is confirmed, your required retainer secures your booking.</p></li><li><h3>Enjoy your celebration</h3><p>We prepare and set up your décor, then collect rental items as arranged.</p></li></ol></div></section>
 <section class="section" id="faq"><div class="shell faq-content"><div class="heading"><h2>Your <span class="packages-title-accent">questions</span></h2></div>
 <details><summary>What do package prices include?</summary><p>Design preparation, up to 3 standard balloon colors, professional setup, and rental pickup. Compare packages for the specific displays, signs, and balloon décor included.</p></details>
@@ -1518,10 +1534,42 @@ form.insertBefore(packagePanel,stylePanel);
 const serviceSummary=document.createElement('p');serviceSummary.className='note';
 serviceSummary.textContent='Selected service: '+(service||'Your event styling')+'. We’ll prepare a quote around your plans.';
 packagePanel.append(serviceSummary);
+
+const isPhotographyInquiry=service==='Photography';
+if(isPhotographyInquiry){
+  $('#modalTitle').textContent='Request photography';
+  const hideFields=element=>{element.hidden=true;element.querySelectorAll('input,select,textarea').forEach(input=>input.disabled=true);if(element.tagName==='FIELDSET')element.disabled=true;};
+  eventType.disabled=true;eventTypeLabel.hidden=true;
+  const otherType=form.elements.namedItem('Other event type');otherType.disabled=true;otherType.closest('label').hidden=true;
+  occasionFields.forEach(hideFields);hideFields(engagementDetails);hideFields(personalizedBuilder);
+  hideFields(quotePackageSection);hideFields(inquiryExtras);
+  eventPanel.querySelectorAll('[data-full-event]').forEach(element=>element.hidden=true);
+  eventPanel.querySelectorAll('p').forEach(element=>{if(element.textContent.includes('Outdoor setups'))element.hidden=true;});
+  const occasion=document.createElement('label');occasion.innerHTML='What are we photographing? *<select name="Photography occasion" required><option value="">Please choose</option><option>Birthday party</option><option>Proposal or engagement</option><option>Wedding</option><option>Graduation or prom</option><option>Baby shower</option><option>Portrait session</option><option>Corporate event</option><option>Other</option></select>';
+  personalizedEventType.prepend(occasion);
+  const serviceInput=document.createElement('input');serviceInput.type='hidden';serviceInput.name='Requested service';serviceInput.value='Photography';form.append(serviceInput);
+  packagePanel.querySelector('h4').textContent='Coverage and budget';
+  packagePanel.querySelector('.note').textContent='Tell us how much photography coverage you need.';
+  serviceSummary.textContent='Book at least 2 hours with our photography partner and receive 1 additional hour free with a referral code. Partner availability and terms apply.';
+  const coverage=document.createElement('fieldset');coverage.innerHTML='<legend>Photography coverage</legend><div class="form-fields"><label>Requested coverage hours *<input type="number" min="1" max="24" step="0.5" name="Photography coverage hours" required placeholder="For example, 2"></label><label>Photography budget (optional)<input name="Photography budget" maxlength="120" placeholder="Your estimated budget"></label><label class="form-wide">Referral code (if you have one)<input name="Photography referral code" maxlength="120"></label></div>';
+  packagePanel.append(coverage);
+  stylePanel.querySelector('h4').textContent='Photography preferences';
+  const vision=form.querySelector('#visionExtras');vision.open=true;
+  vision.querySelector('summary strong').textContent='Photography style and references';
+  vision.querySelector('summary span').textContent='Share the moments, people, and style you want captured.';
+  vision.querySelector('legend').textContent='Your photo preferences';
+  visionPrompt.textContent='Preferred photography style or must-have shots (optional)';
+  visionDetails.placeholder='For example, candid moments, family groups, portraits, or detail photos.';
+  visionDetails.name='Photography style and must-have shots';
+  form.querySelector('label[for="inspirationPhotos"]').textContent='Reference photos (optional)';
+  form.elements.namedItem('Additional details').placeholder='Share access instructions or other photography requests.';
+  const start=form.elements.namedItem('Event start time');start.closest('label').firstChild.textContent='Photography start time (Eastern time) *';
+}
+
 const wizardPanels=[eventPanel,packagePanel,stylePanel,contactPanel];
 wizardPanels.forEach(panel=>panel.classList.add('wizard-panel'));
 const progress=document.createElement('div');progress.className='wizard-progress';
-progress.innerHTML='<p id="wizardStatus" role="status"></p><progress max="5" value="1" aria-label="Inquiry progress"></progress><nav class="wizard-steps" aria-label="Inquiry steps">'+['Event','Package','Styling','Contact','Review'].map((name,i)=>'<button type="button" data-step="'+i+'">'+name+'</button>').join('')+'</nav>';
+progress.innerHTML='<p id="wizardStatus" role="status"></p><progress max="5" value="1" aria-label="Inquiry progress"></progress><nav class="wizard-steps" aria-label="Inquiry steps">'+(isPhotographyInquiry?['Event','Coverage','Photos','Contact','Review']:['Event','Package','Styling','Contact','Review']).map((name,i)=>'<button type="button" data-step="'+i+'">'+name+'</button>').join('')+'</nav>';
 form.before(progress);
 const submitButton=form.querySelector('button[type="submit"]');submitButton.hidden=true;
 const wizardNav=document.createElement('div');wizardNav.className='wizard-nav';wizardNav.innerHTML='<button type="button" class="btn btn-outline" id="wizardBack">Back</button><button type="button" class="btn btn-gold" id="wizardNext">Continue</button>';form.append(wizardNav);
@@ -1530,7 +1578,7 @@ function goToStep(index,focus=true){
   wizardStep=index;form.hidden=index===4;review.hidden=index!==4;
   wizardPanels.forEach((panel,i)=>panel.hidden=i!==index);
   progress.querySelector('progress').value=index+1;
-  progress.querySelector('#wizardStatus').textContent='Step '+(index+1)+' of 5 · '+['Event details','Package and budget','Styling preferences','Contact details','Review and send'][index];
+  progress.querySelector('#wizardStatus').textContent='Step '+(index+1)+' of 5 · '+(isPhotographyInquiry?['Session details','Coverage and budget','Photography preferences','Contact details','Review and send']:['Event details','Package and budget','Styling preferences','Contact details','Review and send'])[index];
   progress.querySelectorAll('[data-step]').forEach((button,i)=>{button.setAttribute('aria-current',i===index?'step':'false');button.disabled=false;});
   $('#wizardBack').hidden=index===0;$('#wizardNext').textContent=index===3?'Review my inquiry':'Continue';
   serviceSummary.hidden=!quotePackageSection.hidden;
