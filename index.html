@@ -503,7 +503,7 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 .package-options>.package-option[data-package="Special request"]{border:2px solid var(--blue)}
 .package-options>.package-option[data-package="Special request"]:is(:hover,:focus-visible){outline-color:var(--blue)}
 
-#home>.hero-title{order:0}#home>.hero-work{order:1}#home>.hero-content{order:2}
+#home>.hero-title{order:0}#home>.hero-content{order:1}#home>.hero-work{order:2}
 
 .photography-offer-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;color:var(--navy);text-align:center;font-size:.875rem;font-weight:700}
 .photography-offer-number{font:700 clamp(2.5rem,5vw,4rem)/1.1 var(--font-heading);color:var(--navy)}
@@ -803,9 +803,21 @@ body,input,select,textarea,button{font-family:var(--font-body)}
 @media(max-width:650px){.dialog .comparison-price-clarity{display:none}}
 
 .board-customization-note{display:block;font-size:.8125rem;line-height:1.5;font-weight:400;margin-top:8px;color:#526170}
+/* Readable answer review: essentials first, optional details grouped. */
+#inquiryReview .inquiry-review{white-space:normal;background:transparent;border:0;padding:0;font-family:var(--font-body)}
+#inquirySummary .answer-group{padding:16px 0;border-bottom:1px solid #092e4d26;margin:0}
+#inquirySummary h5,#inquirySummary summary{font:700 1rem/1.4 var(--font-body);color:var(--navy);margin:0 0 12px}
+#inquirySummary summary{cursor:pointer;margin:0}#inquirySummary details[open]>summary{margin-bottom:12px}
+#inquirySummary dl{margin:0;display:grid;gap:12px}#inquirySummary dl>div{display:grid;grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr);gap:12px}
+#inquirySummary dt{font-size:.8125rem;font-weight:400;color:#526170;line-height:1.5}
+#inquirySummary dd{font-size:.875rem;font-weight:500;line-height:1.5;color:var(--navy);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#inquiryReview>.review-actions{margin-top:20px}
+#inquiryPhotoCount:empty{display:none}
+@media(max-width:360px){#inquirySummary dl>div{grid-template-columns:1fr;gap:3px}}
+
 </style></head><body><a class="skip-link" href="#home">Skip to main content</a>
 <header class="header"><div class="service-strip"><span style="color:#f1cd75">Balloon décor and event styling</span><span class="service-strip-divider" aria-hidden="true">·</span><span>Serving Miami-Dade, Broward, and Palm Beach counties</span></div><div class="shell nav"><div class="nav-brand"><a href="#home" class="logo" aria-label="RIVDECOR home"><img class="brand-logo" src="assets/rivdecor-wordmark.png" alt="RIVDECOR"></a></div><button class="menu" aria-label="Toggle navigation" aria-expanded="false" id="menu">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="btn btn-gold">Home</a><a href="#packages" class="btn btn-gold">Packages</a><a href="#reviews" class="btn btn-gold">Reviews</a><a href="#faq" class="btn btn-gold">FAQs</a><a href="#booking" class="btn btn-gold" id="navQuoteLink">Request a quote</a></nav></div></header>
-<div class="mobile-content"><main><section class="shell hero" id="home"><h1 class="hero-title">Good times deserve <em>great backdrops</em></h1><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure><div class="hero-content"><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div></section>
+<div class="mobile-content"><main><section class="shell hero" id="home"><h1 class="hero-title">Good times deserve <em>great backdrops</em></h1><div class="hero-content"><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure></section>
 <template id="rivdecor-homepage-montage" data-name="RIVDECOR homepage montage"><div class="hero-gallery hero-video homepage-montage" id="event-videos"><video poster="assets/rivdecor-montage-wide-opening.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="RivDecor event décor montage and booking message"><source src="assets/rivdecor-montage-clip5-90.mp4" type="video/mp4">Your browser does not support video playback.</video></div></template>
 
 <section class="section" id="packages" aria-labelledby="celebrations-title"><div class="shell"><div class="heading"><h2 id="celebrations-title">Custom decorations for <em>special celebrations</em></h2></div><div class="package-options" aria-label="Décor packages"></div><p class="center note"><strong>Outdoor setups have an additional $100 fee.<br>Final pricing varies by event details, add-ons, and travel.</strong></p><div class="combined-services" id="services"><div class="service-grid">
@@ -1088,6 +1100,30 @@ function inquiryFormData(form){
   return data;
 }
 function inquiryMessage(form){const f=inquiryFormData(form);return ['RIVDECOR event inquiry',...Array.from(new Set(f.keys())).filter(key=>f.getAll(key).some(value=>String(value).trim())).map(key=>`${key}: ${f.getAll(key).filter(String).join(', ')}`),`Inspiration photos: ${inquiryPhotos.length?inquiryPhotos.map(file=>file.name).join(', '):'None selected'}`].join('\n');}
+function renderInquiryReview(form,host){
+ const data=inquiryFormData(form),groups={event:[],contact:[],styling:[],other:[]};
+ const eventNames=new Set(['Event type','Photography occasion','Preferred package','Event date','Event ZIP code','Event setting']);
+ const contactNames=new Set(['Full name','Email address','Phone number','Preferred contact method']);
+ for(const name of new Set(data.keys())){
+  if(!name||name.startsWith('Included in selected package:')||name==='cf-turnstile-response')continue;
+  const values=data.getAll(name).map(value=>typeof value==='string'?value.trim():'').filter(Boolean);
+  if(!values.length)continue;
+  let value=values.join(', ');if(name==='Preferred package'&&value==='Special request')value='Create my own';
+  if(name==='Event type'&&value==='Engagement')value='Proposal / Engagement party';
+  if(name==='Event date'&&/^\d{4}-\d{2}-\d{2}$/.test(value))value=new Date(value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const group=eventNames.has(name)?'event':contactNames.has(name)?'contact':/color|styling|vision|theme|add-on|photography|sign|banner|floral|rose|candle|decor|décor|garland|balloon/i.test(name)?'styling':'other';
+  groups[group].push([name==='Preferred package'?'Setup':name,value]);
+ }
+ host.replaceChildren();
+ for(const [key,title] of [['event','Your event'],['contact','Contact'],['styling','Styling & extras'],['other','Other details']]){
+  const rows=groups[key];if(!rows.length)continue;
+  const collapsed=key==='styling'||key==='other';const section=document.createElement(collapsed?'details':'section');section.className='answer-group';
+  const heading=document.createElement(collapsed?'summary':'h5');heading.textContent=title+(collapsed?' ('+rows.length+')':'');section.append(heading);
+  const list=document.createElement('dl');for(const [label,value] of rows){const row=document.createElement('div');const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;row.append(dt,dd);list.append(row);}section.append(list);host.append(section);
+ }
+ if(!host.children.length){const empty=document.createElement('p');empty.textContent='Your answers will appear here as you complete your request.';host.append(empty);}
+}
+
 const personalizedPackage=packages.find(p=>p.name==='Special request');
 const occasionQuestions={
   "Prom send-off": [["Name and prom year for signage","For example, Melissa, Class of 2027."],["Prom colors or theme","Share your outfit colors, school colors, or preferred look."]],
@@ -1343,8 +1379,8 @@ ${inquirySelect('How did you hear about us? (optional)','How did you hear about 
 <p class="note">Submitting an inquiry does not confirm availability or reserve your date. Your booking is secured after availability is confirmed and the required nonrefundable retainer is received.</p>
 <button type="submit" class="btn btn-gold">Review my inquiry</button><p class="note">Review your answers before sending them to RivDecor. We&#8217;ll respond within two business days.</p>
 </section></form><div id="inquiryReview" hidden>
-<h4>Review your event details</h4><p>Check your answers before sending your inquiry to RIVDECOR.</p>
-<pre class="inquiry-review" id="inquirySummary"></pre>
+<h4>Review your request</h4><p>Check the essentials below. You can edit before sending.</p>
+<div class="inquiry-review" id="inquirySummary"></div>
 <p id="inquiryPhotoCount"></p>
 <div id="inquiryChallenge"></div>
 <div class="review-actions">
@@ -1738,8 +1774,8 @@ function updateSendButton(){
 form.onsubmit=e=>{
   e.preventDefault();
   goToStep(reviewStep);
-  summary.textContent=inquiryMessage(form);
-  textFallback.href=`sms:+17867911833?body=${encodeURIComponent(summary.textContent)}`;
+  renderInquiryReview(form,summary);
+  textFallback.href=`sms:+17867911833?body=${encodeURIComponent(inquiryMessage(form))}`;
   photoCount.textContent=inquiryPhotos.length
     ? `${inquiryPhotos.length} inspiration photo${inquiryPhotos.length===1?'':'s'} will be included.`
     : '';
