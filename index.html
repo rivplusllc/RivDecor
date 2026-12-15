@@ -1000,7 +1000,7 @@ const inquiryAddOns=[
   'Shimmer wall (gold, 6 ft × 4 ft)'
 ].sort((a,b)=>a.localeCompare(b,'en'));
 inquiryAddOns.push('Not sure — I’d love recommendations');
-const inquiryServices=['Custom event stationery (invitations, menus, and more)','Photography'];
+const inquiryServices=['Custom event stationery (invitations, menus, and more)'];
 function inquirySelect(label,name,options,required=true){return `<label>${label}${required?' *':''}<select name="${name}" ${required?'required':''}><option value="">Please choose</option>${options.map(o=>`<option>${o}</option>`).join('')}</select></label>`;}
 let inquiryPhotos=[],inquiryPhotoUrls=[];
 function clearInquiryPhotos(){inquiryPhotoUrls.forEach(url=>URL.revokeObjectURL(url));inquiryPhotoUrls=[];inquiryPhotos=[];}
@@ -1592,6 +1592,15 @@ if(isPhotographyInquiry){
   form.querySelector('label[for="inspirationPhotos"]').textContent='Reference photos (optional)';
   form.elements.namedItem('Additional details').placeholder='Share access instructions or other photography requests.';
   const start=form.elements.namedItem('Event start time');start.closest('label').firstChild.textContent='Photography start time (Eastern time) *';
+}
+
+if(!isPhotographyInquiry){
+  const photographyOption=document.createElement('fieldset');
+  photographyOption.className='photography-inquiry-option';
+  photographyOption.innerHTML='<legend>Photography</legend><p>Would you like photography for your event? (optional)</p><div class="choices"><label class="choice"><input type="radio" name="Photography requested" value="Yes"><span>Yes</span></label><label class="choice"><input type="radio" name="Photography requested" value="No"><span>No</span></label></div><fieldset class="photography-followup" hidden disabled><legend>Your photography preferences</legend><p><strong>Save 10% with code RIVDECOR.</strong><br>Partner availability and terms apply.</p><div class="form-fields"><label>How many hours of coverage? (optional)<input type="number" name="Photography coverage hours" min="1" max="24" step="0.5" placeholder="For example, 2"></label><label>Photography budget (optional)<input name="Photography budget" maxlength="120" placeholder="Your estimated budget"></label><label class="form-wide">What would you like photographed? (optional)<textarea name="Photography moments and preferences" rows="3" placeholder="Share the moments, people, style, or must-have shots you want captured."></textarea></label><label class="form-wide">Photography referral code<input name="Photography referral code" value="RIVDECOR" maxlength="120"></label></div></fieldset>';
+  const followup=photographyOption.querySelector('.photography-followup');
+  photographyOption.addEventListener('change',()=>{const yes=photographyOption.querySelector('input[value="Yes"]').checked;followup.hidden=!yes;followup.disabled=!yes;});
+  stylePanel.append(photographyOption);
 }
 
 const wizardPanels=[eventPanel,packagePanel,stylePanel,contactPanel];
