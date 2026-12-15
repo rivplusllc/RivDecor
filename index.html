@@ -703,10 +703,11 @@ h1,h2,h3,.heading h2,.booking h2,.dialog h3,.package-option>strong,.quote-form l
 #packages .package-options>button:first-child,#packages .package-options>button:last-child{border:2px solid var(--gold)}
 @media(max-width:650px){#packages .package-options>button{grid-template-rows:subgrid;padding:14px;gap:10px}#packages .package-options>button>.package-range-photo,#packages .package-options>button>.service-photo{height:210px}#packages .package-options>button>.service-card-title,#packages .package-options>button>strong:first-child{font-size:1.5rem}}
 
-/* Navy photography card with ivory copy and a simple camera illustration. */
-#packages .package-options>button.photography-card{background:var(--navy);color:#fffaf1}
-#packages .package-options>button.photography-card>.service-card-title,#packages .package-options>button.photography-card>.service-description,#packages .package-options>button.photography-card>.service-price{color:#fffaf1}
-#packages .package-options>button.photography-card>.photography-brand{display:flex;align-items:center;justify-content:center;background:var(--navy)}
+/* Photography uses the same ivory card styling as the other services. */
+#packages .package-options>button.photography-card{background:#fffaf1;color:var(--navy)}
+#packages .package-options>button.photography-card>.service-card-title,#packages .package-options>button.photography-card>.service-description{color:var(--navy)}
+#packages .package-options>button.photography-card>.service-price{color:#8b5d08}
+#packages .package-options>button.photography-card>.photography-brand{display:flex;align-items:center;justify-content:center;background:#eee8dd}
 #packages .package-options>button.photography-card>.photography-brand svg{display:block;width:250px;max-width:85%;height:160px}
 
 /* Photo backdrop echoes Customer reviews behind solid service cards. */
