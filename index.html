@@ -1819,7 +1819,7 @@ mobileOccasionMenu.setAttribute('aria-labelledby','mobileOccasionTitle');
 mobileOccasionMenu.innerHTML='<h3 id="mobileOccasionTitle">What are you celebrating?</h3><nav aria-label="Choose your occasion"><button type="button" data-service="Baby shower">Baby shower</button><button type="button" data-service="Birthday party">Birthdays</button><button type="button" data-service="Graduation">Graduation</button><button type="button" data-service="Hotel room décor">Hotel room décor</button><button type="button" data-service="Prom send-off">Prom send-off</button><button type="button" data-service="Engagement">Proposal / Engagement party</button><button type="button" data-service="Other">Other</button></nav>';
 packageOptions.before(mobileOccasionMenu);
 function chooseOccasionPath(service,label){
- show('<h3 id="modalTitle">How would you like to start?</h3><p class="occasion-path-label"></p><div class="occasion-path-actions"><button type="button" class="btn btn-gold" id="reviewPremade">Review premade packages</button><button type="button" class="btn btn-navy" id="createMyOwn">Create my own</button></div>');
+ show('<h3 id="modalTitle">How would you like to start?</h3><p class="occasion-path-label"></p><div class="occasion-path-actions"><button type="button" class="btn btn-gold" id="reviewPremade">Choose a package &amp; personalize it with add-ons.</button><button type="button" class="btn btn-navy" id="createMyOwn">Create my own</button></div>');
  modal.querySelector('.occasion-path-label').textContent=label;
  modal.querySelector('#reviewPremade').onclick=()=>openPackageComparison('Basic',service);
  modal.querySelector('#createMyOwn').onclick=()=>openQuote('Special request',service);
