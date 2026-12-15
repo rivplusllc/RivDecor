@@ -1019,9 +1019,9 @@ function openPackageComparison(packageName='Basic',selectedOccasion=''){
     <div class="phone-packages">
       <nav class="phone-package-tabs" aria-label="Choose a package">${options.map(option=>`<button type="button" data-phone-package="${option.name}" aria-pressed="${option===pkg}"><span>${option.name}</span><small>Starting at $${option.price}</small></button>`).join('')}</nav>
       ${options.map(option=>`<section data-phone-panel="${option.name}" ${option===pkg?'':'hidden'}>
-        <h4>${option.name}</h4><p>${option.summary}</p><p><b>Starting at $${option.price}</b></p>
+        <h4>${option.name}</h4><p>${option.summary}</p>
         <img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">
-        <p class="mobile-inclusions-heading"><strong>Included in starting price</strong></p><ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
+        <p class="mobile-inclusions-heading"><strong>Included in price</strong></p><ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
         <button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button>
         <p class="mobile-package-included">Design preparation, professional setup, and rental pickup included.</p>
       </section>`).join('')}
