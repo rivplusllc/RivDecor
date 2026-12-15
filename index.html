@@ -1011,7 +1011,7 @@ function openPackageComparison(packageName='Basic',selectedOccasion=''){
       ${options.map(option=>`<section data-phone-panel="${option.name}" ${option===pkg?'':'hidden'}>
         <h4>${option.name}</h4><p>${option.summary}</p><p><b>Starting at $${option.price}</b></p><button type="button" class="btn btn-gold phone-top-quote" data-compare-quote="${option.name}">Request ${option.name} quote</button>
         <img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">
-        <ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}</ul>
+        <ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
         <button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button>
         <details><summary>See all inclusions</summary><ul>${[...comparisonRows.flatMap(([,key])=>option[key]||[])].map(item=>`<li>${item}</li>`).join('')}</ul></details><p class="note"><b>Optional add-ons — additional cost:</b> Decorative foil balloons are priced separately.</p>
       </section>`).join('')}
@@ -1283,7 +1283,7 @@ ${inquirySelect('Event setting','Event setting',['Indoors','Outdoors','Both indo
 <input type="hidden" id="includedPackageSummary" disabled>
 </fieldset>
 
-${inquirySelect('Décor budget','Décor budget',['Signage only','$175–$374','$375–$574','$575–$849','$850–$1,249','$1,250+','Not sure — help me choose'],false)}
+${inquirySelect('Décor budget','Décor budget',['Signage only','$250–$374','$375–$574','$575–$849','$850–$1,249','$1,250+','Not sure — help me choose'],false)}
 <p class="note">Transportation and optional add-ons are quoted separately. Your budget selection is an estimate.</p>
 </fieldset>
 
@@ -1466,7 +1466,7 @@ function updateIncludedPackage(){
   quotePackageSection.disabled=isShortInquiry;
   inquiryExtras.hidden=isShortInquiry;
   quoteExtrasSection.disabled=isShortInquiry;
-  const showStyling=isPersonalized||isShortInquiry;
+  const showStyling=(isPersonalized||isShortInquiry)&&!['Basic','Signature'].includes(preferredPackage.value);
   personalizedBuilder.hidden=!showStyling;
   const stylingChoices=personalizedBuilder.querySelector('#stylingChoices');
   if(stylingChoices.dataset.eventType!==eventType.value){
@@ -1677,6 +1677,12 @@ const fee=document.createElement('p');fee.className='note';fee.textContent=isPho
 const groups=[[eventPanel,'More event details'],[packagePanel,isPhotographyInquiry?'Coverage and budget':'Package details and colors'],[stylePanel,isPhotographyInquiry?'Photo preferences':'Ideas, extras and photography'],[contactPanel,'Contact preferences']];
 for(const [panel,title] of groups){const details=document.createElement('details');details.className='quick-optional';const heading=document.createElement('summary');heading.textContent=title+' (optional)';details.append(heading,panel);quickPanel.append(details);panel.hidden=false;panel.querySelector('h4').hidden=true;}
 function normalizeQuickRequirements(){
+ const isPackageRequest=['Basic','Signature'].includes(preferredPackage.value);
+ const codeToggle=form.querySelector('#useContactCode');
+ const codeGroup=codeToggle.closest('.form-wide');codeGroup.hidden=isPackageRequest;
+ codeToggle.disabled=isPackageRequest;
+ if(isPackageRequest){codeToggle.checked=false;form.querySelector('#contactCodeField').hidden=true;form.querySelector('#contactPrivacyField').hidden=true;for(const name of ['Contact code phrase','Contact privacy instructions']){const input=form.elements.namedItem(name);input.disabled=true;input.value='';}personalizedBuilder.hidden=true;personalizedBuilder.disabled=true;}
+
  form.querySelectorAll('input,select,textarea').forEach(input=>{input.required=requiredNames.has(input.name);if(!input.required){const label=input.closest('label');if(label)for(const node of label.childNodes)if(node.nodeType===3)node.textContent=node.textContent.replace(/\s*\*/g,'');}});
  for(const name of essentialNames){const input=form.elements.namedItem(name);if(input){input.disabled=false;input.closest('label').hidden=false;}}
 }
