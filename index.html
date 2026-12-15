@@ -1135,7 +1135,7 @@ function openPackageComparison(packageName='Basic',selectedOccasion=''){
         <h4>${option.name}</h4><p>${option.summary}</p>
         <img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">
         <p class="mobile-inclusions-heading"><strong>Included in price</strong></p><ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}${option.name==='Basic'&&index===2?'<small class="board-customization-note">Customization starts at $60, including 3 revisions. Additional revisions are $20 each, or choose unlimited revisions for $100.</small>':''}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
-        <section class="phone-package-addons" aria-label="Optional add-ons"><h5>Optional add-ons (additional cost)</h5><ul><li>Decorative foil balloons — priced separately</li></ul></section><div class="phone-package-actions"><button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button><button type="button" class="btn btn-navy phone-create-own" data-compare-custom>Create my own</button></div>
+        <section class="phone-package-addons" aria-label="Optional add-ons"><h5>Popular add-ons (optional)</h5><ul><li>Decorative foil balloons — priced separately</li></ul></section><div class="phone-package-actions"><button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button><button type="button" class="btn btn-navy phone-create-own" data-compare-custom>Create my own</button></div>
 
       </section>`).join('')}
       <p class="note">Outdoor setup +$100. Add-ons and travel may affect your final quote.</p>
