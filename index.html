@@ -967,6 +967,17 @@ main h2 em,main h3 em,.heading h2 em{color:inherit}
 #how-it-works .booking-steps p{margin:0;line-height:1.55}
 @media(max-width:650px){#how-it-works{padding:30px 0}#how-it-works .booking-steps>li{padding-bottom:24px}#how-it-works .booking-steps>li:last-child{padding-bottom:0}#how-it-works .booking-steps>li:not(:last-child)::after{bottom:6px}#how-it-works .booking-steps h3{margin:5px 0 5px}}
 
+/* Calm, concise customer reviews with all full quotations available. */
+#reviews #review-carousel:not(.expanded) .review-card:nth-child(n+4){display:none}
+#reviews #review-carousel.expanded .review-card{display:flex}
+#reviews #review-expand{display:inline-flex}
+#reviews .review-actions{display:flex;justify-content:center;margin-top:24px}
+#reviews .review-card blockquote{font-family:var(--font-body);font-size:1rem;font-weight:400;font-style:normal;line-height:1.65;text-align:left;margin:12px 0 16px}
+#reviews blockquote.review-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#reviews .review-read-more{align-self:flex-start;min-height:44px;padding:8px 14px;margin:0 0 14px;border:1px solid #f1cd75;border-radius:999px;background:var(--navy);color:var(--paper);font:700 .8125rem/1.35 var(--font-body)}
+#reviews .review-card figcaption{margin-top:auto;padding-top:8px}
+#reviews-title{scroll-margin-top:var(--sticky-header-offset,220px)}
+
 </style></head><body><a class="skip-link" href="#home">Skip to main content</a>
 <header class="header"><div class="service-strip"><span style="color:#f1cd75">Balloon décor and event styling</span><span class="service-strip-divider" aria-hidden="true">·</span><span>Serving Miami-Dade, Broward, and Palm Beach counties</span></div><div class="shell nav"><div class="nav-brand"><a href="#home" class="logo" aria-label="RIVDECOR home"><img class="brand-logo" src="assets/rivdecor-wordmark.png" alt="RIVDECOR"></a></div><button class="menu" aria-label="Toggle navigation" aria-expanded="false" id="menu">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="btn btn-gold">Home</a><a href="#packages" class="btn btn-gold">Packages</a><a href="#reviews" class="btn btn-gold">Reviews</a><a href="#booking" class="btn btn-gold" id="navQuoteLink">Request a quote</a></nav></div><div class="site-headline-bar"><h1 id="siteHeadline">Custom decorations for <em>special celebrations</em></h1></div></header>
 <div class="mobile-content"><main><section class="shell hero" id="home"><div class="hero-content"><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="mobile-work-grid" role="img" aria-label="Fifteen RivDecor event setups, arranged three across and five rows down"><span style="background-position:0% 0%;"></span><span style="background-image:url(assets/styled-dinner.webp);background-size:cover;background-position:center;"></span><span style="background-position:50% 0%;"></span><span style="background-position:75% 0%;"></span><span style="background-position:100% 0%;"></span><span style="background-image:url(assets/homepage-blue-drapery.png);background-size:cover;background-position:center;"></span><span style="background-position:25% 50%;"></span><span style="background-position:50% 50%;"></span><span style="background-position:75% 50%;"></span><span style="background-position:100% 50%;"></span><span style="background-position:0% 100%;"></span><span style="background-position:25% 100%;"></span><span style="background-position:50% 100%;"></span><span style="background-image:url(assets/homepage-prom-tile.png);background-size:cover;background-position:center;"></span><span style="background-position:100% 100%;"></span></div><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure></section>
@@ -2094,10 +2105,15 @@ const reviewExpand=document.querySelector('#review-expand');
 reviewExpand.addEventListener('click',()=>{
   const expanded=reviewCarousel.classList.toggle('expanded');
   reviewExpand.setAttribute('aria-expanded',String(expanded));
-  reviewExpand.textContent=expanded?'Show fewer reviews':'See all reviews';
-  if(!expanded)document.querySelector('#reviews-title').scrollIntoView();
+  reviewExpand.textContent=expanded?'Show fewer reviews':'View all 12 reviews';
+  if(!expanded)scrollToReviews();
 });
+function scrollToReviews(){const heading=document.getElementById('reviews-title');const header=document.querySelector('.header');heading.style.scrollMarginTop=(header.getBoundingClientRect().height+16)+'px';heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});window.scrollTo({top:Math.max(0,window.scrollY+heading.getBoundingClientRect().top-header.getBoundingClientRect().height-16),behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+document.addEventListener('click',event=>{const link=event.target.closest('a[href="#reviews"]');if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();scrollToReviews();history.replaceState(null,'','#reviews');});
+reviewExpand.hidden=false;reviewExpand.textContent='View all 12 reviews';
 const reviewCards=[...reviewCarousel.querySelectorAll('.review-card')];
+reviewCards.forEach((card,index)=>{const quote=card.querySelector('blockquote');if(quote.textContent.trim().length<220)return;quote.id='customer-review-'+index;quote.classList.add('review-excerpt');const button=document.createElement('button');button.type='button';button.className='review-read-more';button.textContent='Read full review';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',quote.id);button.onclick=()=>{const expanded=button.getAttribute('aria-expanded')!=='true';quote.classList.toggle('review-excerpt',!expanded);button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'Show less':'Read full review';};quote.after(button);});
+
 reviewCards.forEach(card=>{
   const flourish=document.createElement('span');
   flourish.className='review-flourish';
