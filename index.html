@@ -1575,7 +1575,7 @@ function installInteractiveBuilder(form,panel){
  const outdoor=choices(event,'Outdoor setups have an additional $100 fee. Would you like to proceed? *','Outdoor fee acknowledgment',['Yes, I agree to the additional $100 fee','No, I do not want to proceed']);outdoor.dataset.condition='outdoor';
  const notice=document.createElement('p');notice.className='note';notice.textContent='We cannot proceed with an outdoor booking without agreement to the additional $100 fee. To continue, accept the fee or change your event setting to indoors.';notice.dataset.condition='outdoorDeclined';event.append(notice);
  move('Event start time',event);move('Venue type',event);move('Guest count',event).type='number';form.elements.namedItem('Guest count').min='1';
- choices(event,'How many areas would you like decorated?','Decorated areas',['1','2','3','4 or more','Help me decide']);
+ choices(event,'How many areas would you like decorated?','Decorated areas',['1','2','3 or more','Help me decide']);
  choices(event,'Which areas? Select all that apply.','Areas to decorate',['Entrance / welcome','Main backdrop / photo spot','Guest tables','Room / bed','Other','Help me decide'],true);
  const special=section('Event-specific details');decor.insertBefore(special,decor.children[1]);special.dataset.specialEvent='true';
  choices(special,'What are you planning? *','Planning type',['Proposal','Engagement party','Both']).dataset.condition='engagement';
