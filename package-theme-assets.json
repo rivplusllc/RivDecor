@@ -1,0 +1,27 @@
+{
+  "mode": "built-in image generation",
+  "purpose": "Illustrative occasion previews, not portfolio photographs",
+  "constraints": "Preserve Basic easel and board; Signature white circular arch, garland and cluster. Change balloon colors and sign lettering only. No added props.",
+  "palettes": {
+    "baby": "baby blue, ivory, dusty blue",
+    "baby-pink": "blush pink, ivory, muted rose",
+    "graduation": "black, gold, ivory",
+    "prom": "navy, gold, ivory",
+    "proposal": "blush pink, ivory, muted rose",
+    "hotel": "ivory, beige, soft pink"
+  },
+  "files": [
+    "assets/package-baby-basic.jpg",
+    "assets/package-baby-pink-basic.jpg",
+    "assets/package-baby-pink-signature.jpg",
+    "assets/package-baby-signature.jpg",
+    "assets/package-graduation-basic.jpg",
+    "assets/package-graduation-signature.jpg",
+    "assets/package-hotel-basic.jpg",
+    "assets/package-hotel-signature.jpg",
+    "assets/package-prom-basic.jpg",
+    "assets/package-prom-signature.jpg",
+    "assets/package-proposal-basic.jpg",
+    "assets/package-proposal-signature.jpg"
+  ]
+}

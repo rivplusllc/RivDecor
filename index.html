@@ -990,6 +990,11 @@ main h2 em,main h3 em,.heading h2 em{color:inherit}
 @media(max-width:650px){#home .mobile-work-grid>span:first-child{aspect-ratio:2/1}#home>.gallery-controls{gap:8px}#home>.gallery-controls>.btn{font-size:.75rem;padding:12px 6px}}
 
 #how-it-works .heading h2,#how-it-works .heading h2 span{color:var(--navy)}
+.occasion-preview-note{font-size:.8125rem!important;color:#526170}.preview-palette{display:flex;align-items:center;gap:12px;font:700 .875rem var(--font-body);margin:12px 0 18px}.preview-palette select{font:400 .875rem var(--font-body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--navy);background:var(--paper);max-width:65%}
+
+#home>.gallery-controls>.btn{height:48px;min-height:48px;max-height:none;aspect-ratio:auto;border-radius:999px!important;transform:none;font-family:var(--font-body);font-size:.875rem;font-weight:700;line-height:1.35;border:1px solid #f1cd75;padding:12px 16px;box-sizing:border-box}
+#home>.gallery-controls>.btn-gold{background:var(--brand-gold-gradient);color:var(--navy);box-shadow:var(--brand-gold-shadow)}
+
 </style></head><body><a class="skip-link" href="#home">Skip to main content</a>
 <header class="header"><div class="service-strip"><span style="color:#f1cd75">Balloon décor and event styling</span><span class="service-strip-divider" aria-hidden="true">·</span><span>Serving Miami-Dade, Broward, and Palm Beach counties</span></div><div class="shell nav"><div class="nav-brand"><a href="#home" class="logo" aria-label="RIVDECOR home"><img class="brand-logo" src="assets/rivdecor-wordmark.png" alt="RIVDECOR"></a></div><button class="menu" aria-label="Toggle navigation" aria-expanded="false" id="menu">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="btn btn-gold">Home</a><a href="#packages" class="btn btn-gold">Packages</a><a href="#reviews" class="btn btn-gold">Reviews</a><a href="#booking" class="btn btn-gold" id="navQuoteLink">Request a quote</a></nav></div><div class="site-headline-bar"><h1 id="siteHeadline">Custom decorations for <em>special celebrations</em></h1></div></header>
 <div class="mobile-content"><main><section class="shell hero" id="home"><div class="hero-content"><div class="hero-actions"><a class="btn btn-navy" href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a><a class="btn btn-gold" href="#packages">Explore packages</a><a class="btn btn-navy" href="#reviews">Customer reviews</a></div></div><figure class="hero-work" id="work"><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="mobile-work-grid" role="img" aria-label="Fifteen RivDecor event setups, arranged three across and five rows down"><span style="background-position:0% 0%;"></span><span style="background-image:url(assets/styled-dinner.webp);background-size:cover;background-position:center;"></span><span style="background-position:50% 0%;"></span><span style="background-position:75% 0%;"></span><span style="background-position:100% 0%;"></span><span style="background-image:url(assets/homepage-blue-drapery.png);background-size:cover;background-position:center;"></span><span style="background-position:25% 50%;"></span><span style="background-position:50% 50%;"></span><span style="background-position:75% 50%;"></span><span style="background-position:100% 50%;"></span><span style="background-position:0% 100%;"></span><span style="background-position:25% 100%;"></span><span style="background-position:50% 100%;"></span><span style="background-image:url(assets/homepage-prom-tile.png);background-size:cover;background-position:center;"></span><span style="background-position:100% 100%;"></span></div><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure></section>
@@ -1183,7 +1188,14 @@ packageOptions.querySelectorAll('.package-action,.service-card>.btn').forEach(ac
   const shortLabel=document.createElement('span');shortLabel.className='mobile-action-label';shortLabel.textContent=action.classList.contains('package-action')?'Compare packages':'Request a quote';
   action.replaceChildren(fullLabel,shortLabel);
 });
-function openPackageComparison(packageName='Basic',selectedOccasion=''){
+function occasionPackageImage(option,occasion,palette='blue'){
+ const themes={'Baby shower':'baby','Graduation':'graduation','Prom send-off':'prom','Engagement':'proposal','Hotel room décor':'hotel'};
+ const theme=themes[occasion];if(!theme)return 'assets/'+option.image+'.webp';
+ const variant=theme==='baby'&&palette==='pink'?'baby-pink':theme;
+ return 'assets/package-'+variant+'-'+option.name.toLowerCase()+'.jpg';
+}
+function openPackageComparison(packageName='Basic',selectedOccasion='',previewPalette='blue'){
+
   const pkg=packages.find(p=>p.name===packageName);
   if(!pkg.price){
     openQuote(pkg.name);
@@ -1191,19 +1203,19 @@ function openPackageComparison(packageName='Basic',selectedOccasion=''){
   }
   const options=packages.filter(option=>option.price);
   const rows=[
-    ['Package photo',option=>[`<img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}`]],
+    ['Package photo',option=>[`<img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}`]],
     ...comparisonRows.map(([label,key])=>[label,option=>option[key]||[]]),
 
     ['Optional add-ons (additional cost)',()=>['Decorative foil balloons — priced separately']],
     ['Request a quote',option=>[`<button class="btn btn-navy" type="button" data-compare-quote="${option.name}">Request ${option.name} quote</button>`]],
   ];
-  show(`<h3 id="modalTitle">Compare packages</h3><p class="comparison-price-clarity"><strong>Included in the starting price:</strong> the display rentals, signs, and balloon décor listed for each package.<br><strong>Optional add-ons are an additional cost.</strong></p>
+  show(`<h3 id="modalTitle">Compare packages</h3>${selectedOccasion?`<p class="occasion-preview-note">${selectedOccasion==='Engagement'?'Proposal / Engagement party':selectedOccasion} · Illustrative package examples. Colors and sign wording can vary.</p>`:''}${selectedOccasion==='Baby shower'?`<label class="preview-palette">Preview colors<select id="packagePreviewPalette"><option value="blue" ${previewPalette==='blue'?'selected':''}>Blue &amp; ivory</option><option value="pink" ${previewPalette==='pink'?'selected':''}>Pink &amp; ivory</option></select></label>`:''}<p class="comparison-price-clarity"><strong>Included in the starting price:</strong> the display rentals, signs, and balloon décor listed for each package.<br><strong>Optional add-ons are an additional cost.</strong></p>
     <p class="desktop-package-comparison"><b>${pkg.name}</b> is highlighted.</p><p class="desktop-package-comparison"><button class="btn btn-navy" type="button" data-compare-quote="${pkg.name}">Request ${pkg.name} quote</button></p>
     <div class="phone-packages">
       <nav class="phone-package-tabs" aria-label="Choose a package">${options.map(option=>`<button type="button" data-phone-package="${option.name}" aria-pressed="${option===pkg}"><span>${option.name}</span><small>Starting at $${option.price}</small></button>`).join('')}</nav>
       ${options.map(option=>`<section data-phone-panel="${option.name}" ${option===pkg?'':'hidden'}>
         <h4>${option.name}</h4><p>${option.summary}</p>
-        <img class="compare-package-photo" src="assets/${option.image}.webp" alt="${photoAlt[option.image]}">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}
+        <img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}
         <p class="mobile-inclusions-heading"><strong>Included in price</strong></p><ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
         ${option.name==='Basic'?'<aside class="board-design-extra"><strong>Custom board design costs extra</strong><p>$60 includes 3 revisions, then $20 per extra revision. Or choose $100 for unlimited revisions.</p></aside>':''}<section class="phone-package-addons" aria-label="Optional add-ons"><h5>Popular add-ons (optional)</h5><ul><li>Decorative foil balloons — priced separately</li></ul></section><div class="phone-package-actions"><button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button><button type="button" class="btn btn-navy phone-create-own" data-compare-custom>Create my own</button></div>
 
@@ -1225,6 +1237,7 @@ function openPackageComparison(packageName='Basic',selectedOccasion=''){
       <div class="comparison-inclusions"><strong>Both package prices also include</strong> design preparation, up to 3 standard balloon colors, professional setup, and rental pickup. <strong>Optional add-ons cost extra.</strong></div>
     </div><p class="note desktop-package-comparison"><strong>${sharedPackageNote.replace('Both package prices include design preparation, up to 3 standard balloon colors, professional setup, and rental pickup.<br>','')}</strong></p>`);
   modal.querySelectorAll('[data-compare-custom]').forEach(button=>button.addEventListener('click',()=>openQuote('Special request',selectedOccasion)));
+  const paletteControl=modal.querySelector('#packagePreviewPalette');if(paletteControl)paletteControl.onchange=()=>openPackageComparison(packageName,selectedOccasion,paletteControl.value);
   const phonePackages=modal.querySelector('.phone-packages');
   phonePackages.addEventListener('click',event=>{
     const selected=event.target.closest('[data-phone-package]');
@@ -1234,7 +1247,7 @@ function openPackageComparison(packageName='Basic',selectedOccasion=''){
     phonePackages.querySelectorAll('[data-phone-panel]').forEach(panel=>{panel.hidden=panel.dataset.phonePanel!==name});
   });
   modal.querySelectorAll('[data-compare-quote]').forEach(button=>{
-    button.addEventListener('click',()=>openQuote(button.dataset.compareQuote,selectedOccasion));
+    button.addEventListener('click',()=>openQuote(button.dataset.compareQuote,selectedOccasion,previewPalette));
   });
 }
 packageOptions.addEventListener('click',event=>{
@@ -1404,7 +1417,7 @@ const stylingOptionsByEvent={
 const sharedStylingOptions=['Photo backdrop','Welcome display or signage','Table styling and centerpieces','Balloon décor','Draping or floral accents','Something else','I’d love recommendations'];
 const basinEndpoint='https://usebasin.com/f/5eb36457b7a6';
 const turnstileSiteKey='0x4AAAAAAF5d4wBzD6zilpc8';
-function openQuote(pkg='',service=''){
+function openQuote(pkg='',service='',previewPalette='blue'){
 show(`<h3 id="modalTitle">Your request</h3><p class="inquiry-intro">Fields marked * are required. Extra details are optional.</p><form class="quote-form" id="quoteForm"><section><h4>Event details</h4>
 <fieldset><legend>Event essentials</legend><div class="form-fields" id="personalizedEventType"></div></fieldset><fieldset><legend>Your event</legend><div class="form-fields">
 ${inquirySelect('Event type','Event type',['Birthday party','Engagement','Graduation','Prom send-off','Baby shower','Hotel room décor','Dinner party / table setup','Intimate wedding reception (fewer than 50 guests)','Other'])}
@@ -1711,8 +1724,8 @@ function updateIncludedPackage(){
   const items=[...comparisonRows.flatMap(([,key])=>selected[key]||[]).filter(item=>!item.startsWith('Optional board customization')),'Up to 3 standard balloon colors',selected.pickup].sort((a,b)=>a.localeCompare(b,'en'));
   const title='Included in selected package: '+selected.name;
   includedPackageTitle.textContent=title;
-  includedPackagePhoto.src='assets/'+selected.image+'.webp';
-  includedPackagePhoto.alt=photoAlt[selected.image];
+  includedPackagePhoto.src=occasionPackageImage(selected,eventType.value,previewPalette);
+  includedPackagePhoto.alt=(eventType.value?eventType.value+' ':'')+selected.name+' package example';
   includedPackagePrice.textContent='Starting at $'+selected.price.toLocaleString();
   includedPackageItems.innerHTML=items.map(item=>`<label class="choice"><input type="checkbox" checked disabled><span>${item}</span></label>`).join('');
   includedPackageSummary.name=title;
@@ -2060,7 +2073,7 @@ document.querySelectorAll('[data-inquire]').forEach(button=>button.addEventListe
 const mobileOccasionMenu=document.createElement('section');
 mobileOccasionMenu.className='mobile-occasion-menu';
 mobileOccasionMenu.setAttribute('aria-labelledby','celebrations-title');
-mobileOccasionMenu.innerHTML='<nav aria-label="Choose your occasion"><button type="button" data-service="Baby shower">Baby shower</button><button type="button" data-service="Birthday party">Birthdays</button><button type="button" data-service="Graduation">Graduation</button><button type="button" data-service="Hotel room décor">Hotel room décor</button><button type="button" data-service="Prom send-off">Prom send-off</button><button type="button" data-service="Engagement"><span>Proposal /</span><span>Engagement party</span></button><button type="button" data-service="Other">Other</button></nav>';
+mobileOccasionMenu.innerHTML='<nav aria-label="Choose your occasion"><button type="button" data-service="Baby shower">Baby shower</button><button type="button" data-service="Birthday party">Birthdays</button><button type="button" data-service="Graduation">Graduation</button><button type="button" data-service="Hotel room décor">Hotel room décor</button><button type="button" data-service="Prom send-off">Prom send-off</button><button type="button" data-service="Engagement"><span>Proposal /</span> <span>Engagement party</span></button><button type="button" data-service="Other">Other</button></nav>';
 packageOptions.before(mobileOccasionMenu);
 function chooseOccasionPath(service,label){
  show('<h3 id="modalTitle">How would you like to start?</h3><p class="occasion-path-label"></p><div class="occasion-path-actions"><button type="button" class="btn btn-gold" id="reviewPremade">Choose a package &amp; personalize it.</button><button type="button" class="btn btn-navy" id="createMyOwn">Create my own</button></div>');
@@ -2141,10 +2154,10 @@ document.body.append(photoViewer);
 // Lead with five featured setups; reveal the remaining ten on request.
 const featuredGrid=document.querySelector('.mobile-work-grid');
 const galleryTiles=[...featuredGrid.children];
-const featuredOrder=[0,1,4,5,13,...galleryTiles.map((_,i)=>i).filter(i=>![0,1,4,5,13].includes(i))];
+const featuredOrder=[0,1,4,2,13,...galleryTiles.map((_,i)=>i).filter(i=>![0,1,4,2,13].includes(i))];
 featuredOrder.forEach(i=>featuredGrid.append(galleryTiles[i]));
 featuredGrid.id='homepagePhotos';featuredGrid.setAttribute('role','group');featuredGrid.setAttribute('aria-label','RivDecor event photo gallery');
-const galleryDescriptions=['Birthday welcome display','Styled dinner and floral backdrop','Teddy-bear baby shower','White draping and blue balloons','Prom send-off backdrop'];
+const galleryDescriptions=['Birthday welcome display','Styled dinner and floral backdrop','Teddy-bear baby shower','Robot-themed party balloon columns','Prom send-off backdrop'];
 [...featuredGrid.children].forEach((tile,i)=>{tile.hidden=i>=5;tile.setAttribute('role','img');tile.setAttribute('aria-label',galleryDescriptions[i]||'RivDecor event setup');});
 const galleryControls=document.createElement('div');galleryControls.className='gallery-controls';galleryControls.innerHTML='<button class="btn btn-gold" type="button" aria-expanded="false" aria-controls="homepagePhotos">View more photos</button><button class="btn btn-navy" type="button">Event montage</button>';
 document.querySelector('#work').after(galleryControls);
