@@ -1526,7 +1526,7 @@ function installInteractiveBuilder(form,panel){
  const notice=document.createElement('p');notice.className='note';notice.textContent='You can keep exploring or change your setting. Please agree to the outdoor fee before sending an outdoor request.';notice.dataset.condition='outdoorDeclined';event.append(notice);
  move('Event start time',event);move('Venue type',event);move('Guest count',event).type='number';form.elements.namedItem('Guest count').min='1';
  choices(event,'How many areas would you like decorated?','Decorated areas',['1','2','3','4 or more','Help me decide']);
- choices(event,'Which areas? Select all that apply.','Areas to decorate',['Entrance / welcome','Main backdrop / photo spot','Cake or dessert table','Guest tables','Room / bed','Other','Help me decide'],true);
+ choices(event,'Which areas? Select all that apply.','Areas to decorate',['Entrance / welcome','Main backdrop / photo spot','Guest tables','Room / bed','Other','Help me decide'],true);
  const special=section('Event-specific details');event.after(special);special.dataset.specialEvent='true';
  choices(special,'What are you planning?','Planning type',['Proposal','Engagement party','Both']).dataset.condition='engagement';
  choices(special,'Is it a surprise?','Surprise event',['Yes','No']).dataset.condition='engagement';
@@ -1540,13 +1540,16 @@ function installInteractiveBuilder(form,panel){
  input(special,'Age or milestone (optional)','Birthday milestone').closest('label').dataset.condition='birthday';
  input(special,'School colors or prom look (optional)','Prom colors').closest('label').dataset.condition='prom';
  choices(decor,'Which décor would you like? Select all that apply.','Décor selections',['Balloons','Candles','Flowers','Signage','Draping','Shimmer wall','Flower wall','Table styling','Cylinder stands','Help me choose'],true);
- const size=choices(decor,'Preferred backdrop / base height','Backdrop height',['4 ft','6 ft','10 ft','Higher','Help me decide']);
- input(decor,'How tall? (feet)','Requested backdrop height','number').closest('label').dataset.condition='higher';
- const balloon=choices(decor,'Choose up to 3 standard balloon colors','Standard balloon colors',['White','Ivory','Blush','Pink','Blue','Light blue','Navy','Red','Green','Sage','Purple','Lavender','Black','Yellow','Orange','Help me choose'],true);balloon.dataset.condition='balloons';
- input(decor,'Other or additional colors (optional)','Other balloon colors').closest('label').dataset.condition='balloons';
+ choices(decor,'Base','Base height',['4.5 ft','5 ft','6 ft','8 ft','Other']);
+ const garland=choices(decor,'Garland length','Balloon garland length',['6 ft','8 ft','10 ft','Other']);garland.dataset.condition='balloons';
+ const balloon=document.createElement('fieldset');balloon.className='builder-choice-group';balloon.dataset.condition='balloons';
+ const balloonLegend=document.createElement('legend');balloonLegend.textContent='Balloons: 3 standard colors of your choice';balloon.append(balloonLegend);decor.append(balloon);
+ for(const number of [1,2,3]){const color=move('Balloon color '+number,balloon);color.placeholder='Enter color '+number;}
  choices(decor,'Candle style','Candle style',['Flame candles','Flameless (battery-operated)','Help me decide']).dataset.condition='candles';
  choices(decor,'Flower style','Flower style',['Faux','Fresh / authentic','Help me decide']).dataset.condition='flowers';
- choices(decor,'Signage style','Signage style',['Welcome board','Custom banner','LED sign','Letters or numbers','Help me decide'],true).dataset.condition='signage';
+ choices(decor,'Signage style','Signage style',['One 20″ × 30″ board','Custom banner','LED sign','Letters or numbers','Help me decide'],true).dataset.condition='signage';
+ const boardNote=document.createElement('p');boardNote.className='note';boardNote.dataset.condition='board';boardNote.textContent='Customization starts at $60, including 3 revisions. Additional revisions are $20 each, or choose unlimited revisions for $100.';decor.append(boardNote);
+ const boardDesign=choices(decor,'Board customization','Board customization',['$60 — 3 revisions; $20 per additional revision','$100 — unlimited revisions','No customization']);boardDesign.dataset.condition='board';
  input(decor,'Sign wording (optional)','Sign wording').closest('label').dataset.condition='signage';
  choices(vision,'Do you have a theme?','Has a theme',['Yes','No','Help me choose']);
  input(vision,'Tell us your theme','Event theme').closest('label').dataset.condition='theme';
@@ -1565,7 +1568,7 @@ function refreshInteractiveBuilder(form){
  const selected=n=>[...form.querySelectorAll('input:checked')].filter(i=>i.name===n).map(i=>i.value);
  const event=value('Event type'),setting=value('Event setting'),outdoor=/Outdoors|outdoors/.test(setting),decor=selected('Décor selections');
  const plan=value('Planning type');
- const states={both:event==='Engagement'&&plan==='Both',secondVenue:event==='Engagement'&&plan==='Both'&&value('Venue arrangement')==='Different venues',proposal:event==='Engagement'&&['Proposal','Both'].includes(plan),party:event==='Engagement'&&['Engagement party','Both'].includes(plan),outdoor,outdoorDeclined:outdoor&&value('Outdoor fee acknowledgment').startsWith('No'),engagement:event==='Engagement',hotel:event==='Hotel room décor',baby:event==='Baby shower',graduation:event==='Graduation',birthday:event==='Birthday party',prom:event==='Prom send-off',higher:value('Backdrop height')==='Higher',balloons:decor.includes('Balloons'),candles:decor.includes('Candles'),flowers:decor.includes('Flowers'),signage:decor.includes('Signage'),theme:value('Has a theme')==='Yes'};
+ const states={both:event==='Engagement'&&plan==='Both',secondVenue:event==='Engagement'&&plan==='Both'&&value('Venue arrangement')==='Different venues',proposal:event==='Engagement'&&['Proposal','Both'].includes(plan),party:event==='Engagement'&&['Engagement party','Both'].includes(plan),outdoor,outdoorDeclined:outdoor&&value('Outdoor fee acknowledgment').startsWith('No'),engagement:event==='Engagement',hotel:event==='Hotel room décor',baby:event==='Baby shower',graduation:event==='Graduation',birthday:event==='Birthday party',prom:event==='Prom send-off',board:decor.includes('Signage')&&selected('Signage style').includes('One 20″ × 30″ board'),balloons:decor.includes('Balloons'),candles:decor.includes('Candles'),flowers:decor.includes('Flowers'),signage:decor.includes('Signage'),theme:value('Has a theme')==='Yes'};
  builder.querySelectorAll('[data-condition]').forEach(el=>el.hidden=!states[el.dataset.condition]);
  builder.querySelector('[data-special-event]').hidden=!['Engagement','Hotel room décor','Baby shower','Graduation','Birthday party','Prom send-off'].includes(event);
  const other=form.elements.namedItem('Other event type');other.closest('label').hidden=event!=='Other';
