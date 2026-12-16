@@ -1128,13 +1128,13 @@ photoAlt['basic-poster-rounded']='Orange, cream, and brown balloon garland aroun
 const packages=[
   {name:'Basic',bestFor:'Best for entrances and smaller celebrations',summary:'A styled welcome display',price:175,image:'basic-poster-rounded',
     setup:['One 4.5 ft easel'],
-    signs:['One 20″ × 30″ board (custom design not included)','Optional board customization — additional cost: $60 including 3 revisions, then $20 per additional revision; or $100 for unlimited revisions.'],
+    signs:['20″ × 30″ board included. Custom design extra.','Board customization (extra): $60 for 3 revisions; $20 per extra revision; or $100 unlimited.'],
     balloons:['6 ft half balloon garland'],
     pickup:'Professional setup and rental pickup included'},
   {name:'Signature',bestFor:'Best for a dedicated guest photo spot',summary:'A photo-ready focal point',price:375,image:'signature-blue-birthday',
     setup:['One 6.5 ft circular arch','White circular arch cover'],
     balloons:['8 ft curved balloon garland','One matching balloon cluster'],
-    signs:['One standard LED sign'],
+    signs:[],
     pickup:'Professional setup and rental pickup included'},
   {name:'Special request',image:'teddy-bear-clean'},
 ];
@@ -1157,8 +1157,8 @@ const comparisonRows=[
 const packageSummaryIcons=['&#128444;&#65039;','&#127880;','&#129703;'];
 const packageSummaryLabels=['Base','Garland','Sign'];
 const packageSummaries={
-  Basic:['4.5 ft easel', '6 ft half balloon garland', 'One 20″ × 30″ board (custom design not included)'],
-  Signature:['6.5 ft circular arch', '8 ft curved balloon garland', 'One standard LED sign'],
+  Basic:['4.5 ft easel', '6 ft half balloon garland', '20″ × 30″ board included. Custom design extra.'],
+  Signature:['6.5 ft circular arch', '8 ft curved balloon garland'],
 };
 const packageOptions=document.querySelector('.package-options');
 packageOptions.id='booking';
@@ -1216,7 +1216,7 @@ packageOptions.querySelectorAll('.package-action,.service-card>.btn').forEach(ac
 });
 function occasionPackageImage(option,occasion,palette='blue'){
  const themes={'Baby shower':'baby','Graduation':'graduation','Prom send-off':'prom','Engagement':'proposal','Hotel room décor':'hotel'};
- const theme=themes[occasion];if(!theme)return 'assets/'+option.image+'.webp';
+ const theme=themes[occasion];if(!theme)return 'assets/package-default-'+option.name.toLowerCase()+'.jpg';
  const variant=theme==='baby'&&palette==='pink'?'baby-pink':theme;
  return 'assets/package-'+variant+'-'+option.name.toLowerCase()+'.jpg';
 }
@@ -1243,7 +1243,7 @@ function openPackageComparison(packageName='Basic',selectedOccasion='',previewPa
         <h4>${option.name}</h4><p>${option.summary}</p>
         <img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}
         <p class="mobile-inclusions-heading"><strong>Included in price</strong></p><ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
-        ${option.name==='Basic'?'<aside class="board-design-extra"><strong>Custom board design costs extra</strong><p>$60 includes 3 revisions, then $20 per extra revision. Or choose $100 for unlimited revisions.</p></aside>':''}<section class="phone-package-addons" aria-label="Optional add-ons"><h5>Popular add-ons (optional)</h5><ul><li>Decorative foil balloons — priced separately</li></ul></section><div class="phone-package-actions"><button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button><button type="button" class="btn btn-navy phone-create-own" data-compare-custom>Create my own</button></div>
+        ${option.name==='Basic'?'<aside class="board-design-extra"><strong>Board customization (extra)</strong><p><b>$60:</b> 3 revisions · <b>$20</b> per extra revision<br><b>$100:</b> unlimited revisions</p></aside>':''}<section class="phone-package-addons" aria-label="Optional add-ons"><h5>Popular add-ons (optional)</h5><ul><li>Decorative foil balloons — priced separately</li></ul></section><div class="phone-package-actions"><button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button><button type="button" class="btn btn-navy phone-create-own" data-compare-custom>Create my own</button></div>
 
       </section>`).join('')}
       <p class="note">Outdoor setup +$100. Add-ons and travel may affect your final quote.</p>
@@ -1747,7 +1747,7 @@ function updateIncludedPackage(){
   includedPackage.disabled=!selected;
   includedPackageSummary.disabled=!selected;
   if(!selected)return;
-  const items=[...comparisonRows.flatMap(([,key])=>selected[key]||[]).filter(item=>!item.startsWith('Optional board customization')),'Up to 3 standard balloon colors',selected.pickup].sort((a,b)=>a.localeCompare(b,'en'));
+  const items=[...comparisonRows.flatMap(([,key])=>selected[key]||[]).filter(item=>!item.startsWith('Optional board customization')&&!item.startsWith('Board customization')),'Up to 3 standard balloon colors',selected.pickup].sort((a,b)=>a.localeCompare(b,'en'));
   const title='Included in selected package: '+selected.name;
   includedPackageTitle.textContent=title;
   includedPackagePhoto.src=occasionPackageImage(selected,eventType.value,previewPalette);

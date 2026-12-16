@@ -15,6 +15,8 @@
     "assets/package-baby-pink-basic.jpg",
     "assets/package-baby-pink-signature.jpg",
     "assets/package-baby-signature.jpg",
+    "assets/package-default-basic.jpg",
+    "assets/package-default-signature.jpg",
     "assets/package-graduation-basic.jpg",
     "assets/package-graduation-signature.jpg",
     "assets/package-hotel-basic.jpg",
@@ -23,5 +25,6 @@
     "assets/package-prom-signature.jpg",
     "assets/package-proposal-basic.jpg",
     "assets/package-proposal-signature.jpg"
-  ]
+  ],
+  "sign_update": "Basic boards: Your custom design. Signature: LED signs removed from every occasion preview and package inclusions."
 }
