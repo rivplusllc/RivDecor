@@ -1598,6 +1598,10 @@ function installInteractiveBuilder(form,panel){
  choices(decor,'Candle style','Candle style',['Flame candles','Flameless (battery-operated)','Help me decide']).dataset.condition='candles';
  choices(decor,'Flower style','Flower style',['Faux','Fresh / authentic','Help me decide']).dataset.condition='flowers';
  choices(decor,'Signage style','Signage style',['One 20″ × 30″ board','Custom banner','LED sign','Letters or numbers','Help me decide'],true).dataset.condition='signage';
+ const signUpload=document.createElement('div');signUpload.dataset.condition='signage';signUpload.className='form-wide';
+ signUpload.innerHTML='<label for="signReferencePhotos">Upload a sign design or reference photo (optional)</label><input id="signReferencePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple data-builder-owned="true" aria-describedby="signPhotoHelp signPhotoStatus"><p class="field-help" id="signPhotoHelp">JPG, PNG or WebP, up to 10 MB each. Up to 6 reference photos total. Photos are sent with your inquiry.</p><p id="signPhotoStatus" role="status"></p><div class="photo-previews" id="signPhotoPreviews"></div>';
+ decor.append(signUpload);signUpload.querySelector('input').onchange=e=>{form.querySelector('#inspirationPhotos').onchange(e);signUpload.querySelector('#signPhotoStatus').textContent=form.querySelector('#photoStatus').textContent;};
+
  const boardNote=document.createElement('p');boardNote.className='note';boardNote.dataset.condition='board';boardNote.textContent='Customization starts at $60, including 3 revisions. Additional revisions are $20 each, or choose unlimited revisions for $100.';decor.append(boardNote);
  const boardDesign=choices(decor,'Board customization','Board customization',['$60 — 3 revisions; $20 per additional revision','$100 — unlimited revisions','No customization']);boardDesign.dataset.condition='board';
  input(decor,'Sign wording (optional)','Sign wording').closest('label').dataset.condition='signage';
@@ -2041,7 +2045,13 @@ foilChoice.addEventListener('change',()=>{
   foilDetails.querySelector('input').disabled=!foilChoice.checked;
 });
 clearInquiryPhotos();
-function renderInquiryPhotos(){const previews=$('#photoPreviews');previews.replaceChildren();inquiryPhotoUrls.forEach(url=>URL.revokeObjectURL(url));inquiryPhotoUrls=[];inquiryPhotos.forEach((file,index)=>{const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption'),remove=document.createElement('button');const url=URL.createObjectURL(file);inquiryPhotoUrls.push(url);img.src=url;img.alt=`Inspiration photo ${index+1}: ${file.name}`;caption.textContent=file.name;remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${file.name}`);remove.onclick=()=>{inquiryPhotos.splice(index,1);renderInquiryPhotos();};figure.append(img,caption,remove);previews.append(figure);});$('#photoStatus').textContent=inquiryPhotos.length?`${inquiryPhotos.length} of 6 photos selected. Choose files again to add more.`:'No photos selected.';}
+function renderInquiryPhotos(){
+ inquiryPhotoUrls.forEach(url=>URL.revokeObjectURL(url));inquiryPhotoUrls=[];
+ for(const previews of form.querySelectorAll('.photo-previews')){previews.replaceChildren();inquiryPhotos.forEach((file,index)=>{const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption'),remove=document.createElement('button');const url=URL.createObjectURL(file);inquiryPhotoUrls.push(url);img.src=url;img.alt='Reference photo '+(index+1)+': '+file.name;caption.textContent=file.name;remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+file.name);remove.onclick=()=>{inquiryPhotos.splice(index,1);renderInquiryPhotos();};figure.append(img,caption,remove);previews.append(figure);});}
+ const message=inquiryPhotos.length?inquiryPhotos.length+' of 6 reference photos selected. Choose files again to add more.':'No photos selected.';
+ $('#photoStatus').textContent=message;const signStatus=form.querySelector('#signPhotoStatus');if(signStatus)signStatus.textContent=message;
+}
+
 $('#inspirationPhotos').onchange=e=>{const files=[...e.target.files],combined=[...inquiryPhotos,...files];const error=validateInquiryPhotos(combined);e.target.value='';if(error){$('#photoStatus').textContent=error+' Your previous selections are unchanged.';return;}inquiryPhotos=combined;renderInquiryPhotos();};
 const summary=$('#inquirySummary'), photoCount=$('#inquiryPhotoCount');
 const challenge=$('#inquiryChallenge'), status=$('#inquiryStatus');
