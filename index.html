@@ -1135,12 +1135,12 @@ h1,h2,h3,.heading h2,.dialog h3,.dialog h4{font-family:var(--font-heading);font-
 /* Keep the entire original dinner scene visible within the fixed backdrop. */
 .site-photo-backdrop{top:calc(var(--sticky-header-offset,150px) - 16px);background:none;overflow:hidden}
 .site-photo-backdrop::before{content:"";position:absolute;inset:-15px;background:linear-gradient(#fffaf1c7,#fffaf1c7),url("assets/styled-dinner.webp") center/cover no-repeat;filter:blur(10px)}
-.site-photo-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(#fffaf138,#fffaf138),url("assets/styled-dinner.webp") center 45%/cover no-repeat}
+.site-photo-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(#fffaf11a,#fffaf11a),url("assets/styled-dinner.webp") center 45%/cover no-repeat}
 .site-photo-backdrop::before{display:none}
 
 /* Slightly wider framing, with the draping kept in view. */
-.site-photo-backdrop::before{display:block;background:linear-gradient(#fffaf138,#fffaf138),url("assets/styled-dinner.webp") center 25%/cover no-repeat;filter:blur(8px)}
-.site-photo-backdrop::after{background-image:linear-gradient(#fffaf138,#fffaf138),url("assets/styled-dinner.webp");background-size:auto,max(90vw,calc((100dvh - var(--sticky-header-offset,150px) + 16px) * .675)) auto;background-position:center,center 25%;background-repeat:no-repeat}
+.site-photo-backdrop::before{display:block;background:linear-gradient(#fffaf11a,#fffaf11a),url("assets/styled-dinner.webp") center 25%/cover no-repeat;filter:blur(8px)}
+.site-photo-backdrop::after{background-image:linear-gradient(#fffaf11a,#fffaf11a),url("assets/styled-dinner.webp");background-size:auto,max(90vw,calc((100dvh - var(--sticky-header-offset,150px) + 16px) * .675)) auto;background-position:center,center 25%;background-repeat:no-repeat}
 
 #packages>.shell>.heading{margin-bottom:150px}
 @media(max-width:650px){#packages>.shell>.heading{margin-bottom:110px}}
