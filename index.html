@@ -1537,7 +1537,7 @@ const turnstileSiteKey='0x4AAAAAAF5d4wBzD6zilpc8';
 function updateOtherDetails(form){
  const groups=new Map();
  for(const control of form.querySelectorAll('select,input[type="radio"],input[type="checkbox"]')){
-  const offersOther=control.tagName==='SELECT'?[...control.options].some(o=>/^others?$/i.test(o.value.trim())):/^others?$/i.test(control.value.trim());
+  const offersOther=control.tagName==='SELECT'?[...control.options].some(o=>/^others?(?: theme)?$/i.test(o.value.trim())):/^others?(?: theme)?$/i.test(control.value.trim());
   if(offersOther&&control.name!=='Event type')groups.set(control.name,control);
  }
  for(const [name,control] of groups){
@@ -1552,7 +1552,7 @@ function updateOtherDetails(form){
   }
   const currentAnchor=control.tagName==='SELECT'?control.closest('label'):(control.closest('.builder-choice-group')||control.closest('.choices')||control.closest('label'));
   if(currentAnchor.nextElementSibling!==wrapper)currentAnchor.after(wrapper);
-  const chosen=control.tagName==='SELECT'?/^others?$/i.test(control.value.trim()):[...form.querySelectorAll('input:checked')].some(i=>i.name===name&&/^others?$/i.test(i.value.trim()));
+  const chosen=control.tagName==='SELECT'?/^others?(?: theme)?$/i.test(control.value.trim()):[...form.querySelectorAll('input:checked')].some(i=>i.name===name&&/^others?(?: theme)?$/i.test(i.value.trim()));
   const active=!control.disabled&&chosen;
   wrapper.hidden=!active;const input=wrapper.querySelector('input');input.disabled=!active;input.required=active;
  }
@@ -1585,7 +1585,7 @@ function installInteractiveBuilder(form,panel){
  input(special,'Proposal time (optional)','Planned proposal time','time').closest('label').dataset.condition='proposal';
  input(special,'Engagement party time (optional)','Planned party time','time').closest('label').dataset.condition='party';
  choices(special,'What is the celebration?','Room celebration',['Birthday','Anniversary','Romantic surprise','Other']).dataset.condition='hotel';
- choices(special,'Baby shower style','Baby shower style',['Pink','Blue','Neutral','Other','Help me decide']).dataset.condition='baby';
+ choices(special,'Baby shower style','Baby shower style',['Pink','Blue','Neutral','Other theme','Help me decide']).dataset.condition='baby';
  choices(special,'Graduation level','Graduation level',['High school','College','Other']).dataset.condition='graduation';
  input(special,'Age or milestone (optional)','Birthday milestone').closest('label').dataset.condition='birthday';
  input(special,'School colors or prom look (optional)','Prom colors').closest('label').dataset.condition='prom';
