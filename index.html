@@ -1482,6 +1482,34 @@ const sharedStylingOptions=['Photo backdrop','Welcome display or signage','Table
 const basinEndpoint='https://usebasin.com/f/5eb36457b7a6';
 const turnstileSiteKey='0x4AAAAAAF5d4wBzD6zilpc8';
 
+
+// Every selectable Other answer has its own required clarification.
+function updateOtherDetails(form){
+ const groups=new Map();
+ for(const control of form.querySelectorAll('select,input[type="radio"],input[type="checkbox"]')){
+  const offersOther=control.tagName==='SELECT'?[...control.options].some(o=>/^others?$/i.test(o.value.trim())):/^others?$/i.test(control.value.trim());
+  if(offersOther&&control.name!=='Event type')groups.set(control.name,control);
+ }
+ for(const [name,control] of groups){
+  let wrapper=[...form.querySelectorAll('[data-other-answer]')].find(el=>el.dataset.otherAnswer===name);
+  if(!wrapper){
+   wrapper=document.createElement('label');wrapper.dataset.otherAnswer=name;wrapper.className='form-wide';wrapper.hidden=true;
+   const text=document.createElement('span');text.textContent='Please specify — '+name.toLowerCase()+' *';
+   const input=document.createElement('input');input.name=name+' — please specify';input.maxLength=500;input.dataset.builderOwned='true';input.disabled=true;
+   wrapper.append(text,input);
+   const anchor=control.tagName==='SELECT'?control.closest('label'):(control.closest('.builder-choice-group')||control.closest('.choices')||control.closest('label'));
+   anchor.after(wrapper);
+  }
+  const currentAnchor=control.tagName==='SELECT'?control.closest('label'):(control.closest('.builder-choice-group')||control.closest('.choices')||control.closest('label'));
+  if(currentAnchor.nextElementSibling!==wrapper)currentAnchor.after(wrapper);
+  const chosen=control.tagName==='SELECT'?/^others?$/i.test(control.value.trim()):[...form.querySelectorAll('input:checked')].some(i=>i.name===name&&/^others?$/i.test(i.value.trim()));
+  const active=!control.disabled&&chosen;
+  wrapper.hidden=!active;const input=wrapper.querySelector('input');input.disabled=!active;input.required=active;
+ }
+ const event=form.elements.namedItem('Event type'),other=form.elements.namedItem('Other event type');
+ if(event&&other&&other.tagName){const active=!event.disabled&&event.value==='Other';other.closest('label').hidden=!active;other.disabled=!active;other.required=active;}
+}
+
 function installInteractiveBuilder(form,panel){
  form.dataset.interactiveBuilder='true';
  document.querySelector('#modalTitle').textContent='Build your quote';
@@ -1549,6 +1577,7 @@ function refreshInteractiveBuilder(form){
  const ack=[...form.querySelectorAll('[name="Outdoor fee acknowledgment"]')];for(const i of ack)i.setCustomValidity(outdoor&&value('Outdoor fee acknowledgment').startsWith('No')?'Please agree to the $100 outdoor fee or choose an indoor setting before sending.':'');
  const colors=[...form.querySelectorAll('[name="Standard balloon colors"]')],count=colors.filter(i=>i.checked).length;for(const i of colors)if(!i.checked&&!i.closest('[hidden]'))i.disabled=count>=3;
  const photo=builder.querySelector('.photography-followup');if(photo){const yes=value('Photography requested')==='Yes';photo.hidden=!yes;photo.disabled=!yes;photo.querySelectorAll('input,select,textarea').forEach(i=>i.disabled=!yes);}
+ updateOtherDetails(form);
 }
 
 function openQuote(pkg='',service='',previewPalette='blue'){
@@ -1970,7 +1999,7 @@ if(service){
   eventType.value=eventMap[service]??'Other';
   const selectedService=[...form.querySelectorAll('input[name="Services of interest"]')].find(input=>input.value===service);
   if(selectedService)selectedService.checked=true;
-  if(eventType.value==='Other')form.elements.namedItem('Other event type').value=service;
+  if(eventType.value==='Other')form.elements.namedItem('Other event type').value=service==='Other'?'':service;
   updateIncludedPackage();
 }
 if(window.pendingAddOn){
@@ -2073,6 +2102,7 @@ function normalizeQuickRequirements(){
  for(const name of essentialNames){const input=form.elements.namedItem(name);if(input){input.disabled=false;input.closest('label').hidden=false;}}
 }
 form.addEventListener('change',normalizeQuickRequirements);normalizeQuickRequirements();
+form.addEventListener('change',()=>updateOtherDetails(form));updateOtherDetails(form);
 if(!isPhotographyInquiry)installInteractiveBuilder(form,quickPanel);
 const wizardPanels=[quickPanel];
 const reviewStep=wizardPanels.length;
