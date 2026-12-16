@@ -2375,8 +2375,8 @@ const occasionIcons={
  'Birthday party':'<path d="M4 12h16v9H4zM4 16q2 3 4 0q2 3 4 0q2 3 4 0q2 3 4 0M7 12V8h10v4M8 8V5m4 3V4m4 4V5"/>',
  'Graduation':'<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6M22 9v8"/>',
  'Hotel room décor':'<path d="M3 19V8m18 11V8M3 15h18M3 12h18v7M6 12V7h5v5m2 0V7h5v5"/>',
- 'Prom send-off':'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2ZM20 2v4m-2-2h4"/>',
- 'Engagement':'<path d="M12 21 3.5 12.5C-2 6 7 1 12 7c5-6 14-1 8.5 5.5L12 21Z"/>',
+ 'Prom send-off':'<path d="M5 4h13a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h12M5 4a3 3 0 0 0 0 6M18 10v6M9 10v11l3-2 3 2V10"/><path d="M6 16H4a2 2 0 0 1 0-4"/>',
+ 'Engagement':'<path d="m8 3 4-2 4 2-4 5-4-5ZM8 3h8M12 1v7"/><path d="M8 8a7 7 0 1 0 8 0"/>',
  'Other':'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
 };
 mobileOccasionMenu.querySelectorAll('button').forEach(button=>button.insertAdjacentHTML('afterbegin','<svg class="occasion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+occasionIcons[button.dataset.service]+'</svg>'));
