@@ -1214,12 +1214,10 @@ packageOptions.querySelectorAll('.package-action,.service-card>.btn').forEach(ac
   const shortLabel=document.createElement('span');shortLabel.className='mobile-action-label';shortLabel.textContent=action.classList.contains('package-action')?'Compare packages':'Request a quote';
   action.replaceChildren(fullLabel,shortLabel);
 });
-function occasionPackageImage(option,occasion,palette='blue'){
- const themes={'Baby shower':'baby','Graduation':'graduation','Prom send-off':'prom','Engagement':'proposal','Hotel room décor':'hotel'};
- const theme=themes[occasion];if(!theme)return 'assets/package-default-'+option.name.toLowerCase()+'.jpg';
- const variant=theme==='baby'&&palette==='pink'?'baby-pink':theme;
- return 'assets/package-'+variant+'-'+option.name.toLowerCase()+'.jpg';
+function occasionPackageImage(option){
+ return 'assets/'+option.image+'.webp?v=original-package-photos';
 }
+
 function openPackageComparison(packageName='Basic',selectedOccasion='',previewPalette='blue'){
 
   const pkg=packages.find(p=>p.name===packageName);
@@ -1229,19 +1227,19 @@ function openPackageComparison(packageName='Basic',selectedOccasion='',previewPa
   }
   const options=packages.filter(option=>option.price);
   const rows=[
-    ['Package photo',option=>[`<img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}`]],
+    ['Package photo',option=>[`<img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Signature'?'<p class="board-photo-caption">LED sign shown in the original photo is not included.</p>':''}${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}`]],
     ...comparisonRows.map(([label,key])=>[label,option=>option[key]||[]]),
 
     ['Optional add-ons (additional cost)',option=>['Decorative foil balloons — priced separately',option.name==='Basic'?'Custom 20″ × 30″ poster board design — board included; customization extra':'Custom 20″ × 30″ poster board — priced separately']],
     ['Request a quote',option=>[`<button class="btn btn-navy" type="button" data-compare-quote="${option.name}">Request ${option.name} quote</button>`]],
   ];
-  show(`<h3 id="modalTitle">Compare packages</h3>${selectedOccasion?`<p class="occasion-preview-note">${selectedOccasion==='Engagement'?'Proposal / Engagement party':selectedOccasion} · Illustrative package examples. Colors and sign wording can vary.</p>`:''}${selectedOccasion==='Baby shower'?`<label class="preview-palette">Preview colors<select id="packagePreviewPalette"><option value="blue" ${previewPalette==='blue'?'selected':''}>Blue &amp; ivory</option><option value="pink" ${previewPalette==='pink'?'selected':''}>Pink &amp; ivory</option></select></label>`:''}<p class="comparison-price-clarity"><strong>Included in the starting price:</strong> the display rentals, signs, and balloon décor listed for each package.<br><strong>Optional add-ons are an additional cost.</strong></p>
+  show(`<h3 id="modalTitle">Compare packages</h3>${selectedOccasion?`<p class="occasion-preview-note">${selectedOccasion==='Engagement'?'Proposal / Engagement party':selectedOccasion} · Original package photos. Colors can be personalized.</p>`:''}<p class="comparison-price-clarity"><strong>Included in the starting price:</strong> the display rentals, signs, and balloon décor listed for each package.<br><strong>Optional add-ons are an additional cost.</strong></p>
     <p class="desktop-package-comparison"><b>${pkg.name}</b> is highlighted.</p><p class="desktop-package-comparison"><button class="btn btn-navy" type="button" data-compare-quote="${pkg.name}">Request ${pkg.name} quote</button></p>
     <div class="phone-packages">
       <nav class="phone-package-tabs" aria-label="Choose a package">${options.map(option=>`<button type="button" data-phone-package="${option.name}" aria-pressed="${option===pkg}"><span>${option.name}</span><small>Starting at $${option.price}</small></button>`).join('')}</nav>
       ${options.map(option=>`<section data-phone-panel="${option.name}" ${option===pkg?'':'hidden'}>
         <h4>${option.name}</h4><p>${option.summary}</p>
-        <img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}
+        <img class="compare-package-photo" src="${occasionPackageImage(option,selectedOccasion,previewPalette)}" alt="${selectedOccasion?selectedOccasion+' ':''}${option.name} package example">${option.name==='Signature'?'<p class="board-photo-caption">LED sign shown in the original photo is not included.</p>':''}${option.name==='Basic'?'<p class="board-photo-caption">Photo shows optional custom board design. Customization is not included in the $175 starting price.</p>':''}
         <p class="mobile-inclusions-heading"><strong>Included in price</strong></p><ul>${packageSummaries[option.name].map((item,index)=>`<li><b>${packageSummaryLabels[index]}:</b> ${item}</li>`).join('')}<li><b>Balloons:</b> 3 standard colors of your choice</li></ul>
         <section class="phone-package-addons" aria-label="Optional add-ons"><h5>Popular add-ons (optional)</h5><ul><li>Decorative foil balloons — priced separately</li><li>Custom 20″ × 30″ poster board${option.name==='Basic'?' design — board included; customization extra':' — priced separately'}</li></ul>${option.name==='Basic'?'<aside class="board-design-extra"><strong>Board customization (extra)</strong><p><b>$60:</b> 3 revisions · <b>$20</b> per extra revision<br><b>$100:</b> unlimited revisions</p></aside>':''}</section><div class="phone-package-actions"><button type="button" class="btn btn-gold" data-compare-quote="${option.name}">Request ${option.name} quote</button><button type="button" class="btn btn-navy phone-create-own" data-compare-custom>Create my own</button></div>
 
