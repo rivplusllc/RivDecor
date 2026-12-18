@@ -1900,7 +1900,7 @@ function installInteractiveBuilder(form,panel){
  const notice=document.createElement('p');notice.className='note';notice.textContent='We cannot proceed with an outdoor booking without agreement to the additional $100 fee. To continue, accept the fee or change your event setting to indoors.';notice.dataset.condition='outdoorDeclined';event.append(notice);
  move('Event start time',event);move('Venue type',event);choices(event,'Estimated guest count','Estimated guest count',['1–20','21–50','51–100','101+']);choices(event,'Is the event a surprise?','Surprise event',['Yes','No']);
  choices(event,'How many areas would you like decorated?','Decorated areas',['1','2','3 or more','Help me decide']);
- choices(event,'Which areas? Select all that apply.','Areas to decorate',['Entrance / welcome','Main backdrop / photo spot','Guest tables','Other','Help me decide'],true).dataset.condition='notHotel';choices(decor,'Which areas would you like decorated?','Hotel areas',['Bed / bedroom','Floor','Ceiling','Entrance','Dining area','Other'],true).dataset.condition='hotel';
+ choices(event,'Areas to decorate','Areas to decorate',['Entrance / welcome','Main backdrop / photo spot','Guest tables','Other','Help me decide'],true).dataset.condition='notHotel';choices(decor,'Areas to decorate','Hotel areas',['Bed / bedroom','Floor','Ceiling','Entrance','Dining area','Other'],true).dataset.condition='hotel';
  const special=section('Event-specific details');decor.insertBefore(special,decor.children[1]);special.dataset.specialEvent='true';
  choices(special,'What are you planning? *','Planning type',['Proposal','Engagement party','Both']).dataset.condition='engagement';
  choices(special,'Do you need a day-of coordinator?','Day-of coordinator',['Yes','No','Not sure yet']).dataset.condition='engagement';choices(special,'Type of stay','Type of stay',['Hotel','Airbnb','Other']).dataset.condition='hotel';
@@ -1913,7 +1913,7 @@ function installInteractiveBuilder(form,panel){
  choices(special,'Graduation level','Graduation level',['High school','College','Other']).dataset.condition='graduation';
  input(special,'Age or milestone (optional)','Birthday milestone').closest('label').dataset.condition='birthday';
  input(special,'School colors or prom look (optional)','Prom colors').closest('label').dataset.condition='prom';
- choices(decor,'Which décor would you like? Select all that apply.','Décor selections',['Balloons','Candles','Flowers','Signage','Draping','Shimmer wall','Flower wall','Guest table styling','Cylinder stands','Other','Help me choose'],true).dataset.condition='notHotel';choices(decor,'Which décor would you like?','Hotel room décor',['Custom banner','Photo printouts','Balloons','Flowers','Rose petals','Other'],true).dataset.condition='hotel';
+ choices(decor,'Which décor would you like? Select all that apply.','Décor selections',['Balloons','Candles','Flowers','Signage','Draping','Shimmer wall','Flower wall','Guest table styling','Cylinder stands','Other','Help me decide'],true).dataset.condition='notHotel';choices(decor,'Which décor would you like?','Hotel room décor',['Custom banner','Photo printouts','Balloons','Flowers','Rose petals','Other'],true).dataset.condition='hotel';
  choices(decor,'Backdrop base height','Base height',['Not applicable','5–10 ft','Higher than 10 ft']).dataset.condition='notHotel';input(decor,'How tall should the backdrop be?','Requested backdrop height').closest('label').dataset.condition='higherBase';
 
  const balloon=document.createElement('fieldset');balloon.className='builder-choice-group';balloon.dataset.condition='balloons';
@@ -1929,7 +1929,7 @@ function installInteractiveBuilder(form,panel){
  const boardNote=document.createElement('p');boardNote.className='note';boardNote.dataset.condition='board';boardNote.textContent='Customization starts at $60, including 3 revisions. Additional revisions are $20 each, or choose unlimited revisions for $100.';decor.append(boardNote);
  const boardDesign=choices(decor,'Board customization','Board customization',['$60 — 3 revisions; $20 per additional revision','$100 — unlimited revisions','No customization']);boardDesign.dataset.condition='board';
  input(decor,'Sign wording (optional)','Sign wording').closest('label').dataset.condition='signage';
- choices(vision,'Do you have a theme?','Has a theme',['Yes','No','Help me choose']);
+ choices(vision,'Do you have a theme?','Has a theme',['Yes','No','Help me decide']);
  input(vision,'Tell us your theme','Event theme').closest('label').dataset.condition='theme';
  const upload=form.querySelector('#inspirationPhotos').closest('.form-wide');vision.append(upload);upload.querySelectorAll('input').forEach(i=>i.dataset.builderOwned='true');
  move('Additional details',vision);
@@ -2043,7 +2043,7 @@ ${inquirySelect('Event setting','Event setting',['Indoors','Outdoors','Both indo
 
 
 </section><section><h4>Styling preferences</h4><fieldset id="quotePackageSection"><legend>Your package and budget</legend>
-<label>Preferred package<select name="Preferred package"><option value="">Help me choose</option>${packages.map(p=>`<option value="${p.name}" ${p.name===pkg?'selected':''}>${p.name==='Special request'?'Create my own':p.name}</option>`).join('')}</select></label>
+<label>Preferred package<select name="Preferred package"><option value="">Help me decide</option>${packages.map(p=>`<option value="${p.name}" ${p.name===pkg?'selected':''}>${p.name==='Special request'?'Create my own':p.name}</option>`).join('')}</select></label>
 <fieldset class="included-package" id="includedPackage" hidden>
 <legend id="includedPackageTitle"></legend>
 <div class="included-package-layout">
@@ -2404,7 +2404,7 @@ form.noValidate=true;
 const originalSections=[...form.children].filter(el=>el.tagName==='SECTION');
 const eventPanel=originalSections[0],stylePanel=originalSections[1],contactPanel=originalSections[2];
 const packagePanel=document.createElement('section');
-packagePanel.innerHTML='<h4>Package and budget</h4><p class="note">Choose a package, or select Help me choose for a recommendation.</p>';
+packagePanel.innerHTML='<h4>Package and budget</h4><p class="note">Choose a package, or select Help me decide for a recommendation.</p>';
 packagePanel.append(quotePackageSection);
 form.insertBefore(packagePanel,stylePanel);
 const serviceSummary=document.createElement('p');serviceSummary.className='note';
