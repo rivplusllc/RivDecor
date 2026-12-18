@@ -1186,6 +1186,48 @@ h1 em,h2 em,h3 em{font-family:"Italianno",cursive;font-weight:400;font-style:nor
 
 /* Exact original photo attached in chat, displayed once with no visual effects. */
 .site-photo-backdrop{position:fixed;top:calc(var(--sticky-header-offset,150px) - 16px);bottom:0;left:0;right:0;z-index:-1;pointer-events:none;background:url("assets/styled-dinner-original-chat.webp") center 35%/cover no-repeat;opacity:1;filter:none}
+
+/* Phone and tablet layouts use readable cards instead of a scaled desktop scene. */
+@media(max-width:900px){
+ .shell{padding-inline:16px}
+ .header .nav{min-height:64px;position:relative}
+ .header .brand-logo{width:150px;max-height:60px;object-fit:contain}
+ .header .menu{display:block}
+ .header .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:14px 16px;box-shadow:0 10px 24px #092e4d26;max-height:65dvh;overflow:auto}
+ .header .navlinks.open{display:flex;flex-direction:column;gap:10px}
+ .header .navlinks a{min-height:46px}
+ .header .headline-actions{gap:8px;padding:8px 12px}
+ .header .headline-actions .btn{font-size:.75rem;min-height:44px;padding:10px 12px}
+ .planning-background{background:var(--navy)}
+ #packages{padding-block:30px 24px}
+ #packages>.shell>.heading{margin:0 auto 22px}
+ #packages .heading #celebrations-title{font-size:clamp(1.65rem,4.6vw,2.1rem);font-weight:600;line-height:1.2;color:#f7d98d;text-shadow:none}
+ .mobile-occasion-photo{display:block;max-width:540px;margin:0 auto 20px;border-radius:14px;overflow:hidden;background:var(--navy)}
+ .mobile-occasion-photo img{display:block;width:100%;height:auto;object-fit:contain}
+ #packages .mobile-occasion-menu{margin-bottom:0}
+ #packages .mobile-occasion-menu nav{max-width:540px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:auto}
+ #packages .mobile-occasion-menu button{width:100%;min-height:108px;padding:14px 8px;gap:10px;font-size:.75rem;line-height:1.4;background:#123852;border:1px solid #f1cd7566;border-radius:14px}
+ #packages .mobile-occasion-menu .occasion-icon{width:34px;height:34px}
+ #packages .mobile-occasion-menu button[data-service="Engagement"]{font-size:.6875rem}
+ #packages .mobile-occasion-menu button:last-child{grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+ #how-it-works{padding:30px 0 36px;border-top:1px solid #f1cd7533}
+ #how-it-works .heading{margin-bottom:24px}
+ #how-it-works .heading h2{font-size:1.8rem;line-height:1.2}
+ #how-it-works .booking-steps{display:grid;grid-template-columns:1fr;gap:22px;max-width:500px;margin:auto}
+ #how-it-works .booking-steps>li{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0}
+ #how-it-works .booking-steps>li::after{display:none}
+ #how-it-works .booking-steps h3{font-size:1.0625rem;font-weight:600;margin:4px 0 7px;letter-spacing:-.02em}
+ #how-it-works .booking-steps p{font-size:.9375rem;line-height:1.6}
+ #reviews{padding-block:32px}
+ #reviews #reviews-title,#reviews #reviews-title strong{color:#fffaf1;font-size:1.8rem;line-height:1.2;font-weight:600}
+ #reviews .review-heading-rating,#reviews .review-heading-rating>span:not(.review-heading-stars){color:#fffaf1!important}
+ #reviews .review-heading-stars{color:#f1cd75!important}
+ #reviews .review-card{background:#fffaf1f5;padding:22px 18px}
+ .dialog{padding:24px 18px;max-height:94dvh}
+ .quote-form input,.quote-form select,.quote-form textarea{font-size:16px}
+ .wizard-steps button{font-size:.8125rem!important;min-height:44px}
+}
+@media(max-width:380px){#packages .mobile-occasion-menu button{font-size:.6875rem}#packages .mobile-occasion-menu button[data-service="Engagement"]{font-size:.625rem}}
 </style></head><body><div class="site-photo-backdrop" aria-hidden="true"></div><a class="skip-link" href="#home">Skip to main content</a>
 <header class="header"><div class="service-strip"><span style="color:#f1cd75">Balloon décor and event styling</span><span class="service-strip-divider" aria-hidden="true">·</span><span>Serving Miami-Dade, Broward, and Palm Beach counties</span></div><div class="shell nav"><div class="nav-brand"><a href="#home" class="logo" aria-label="RIVDECOR home"><img class="brand-logo" src="assets/rivdecor-wordmark.png" alt="RIVDECOR"></a></div><button class="menu" aria-label="Toggle navigation" aria-expanded="false" id="menu">☰</button><nav class="navlinks" id="navlinks"><a href="#home" class="btn btn-gold">Home</a><a href="#packages" class="btn btn-gold">Plan your event</a><a href="#reviews" class="btn btn-gold">Reviews</a><a href="#booking" class="btn btn-gold" id="navQuoteLink">Request a quote</a></nav></div><nav class="headline-actions" aria-label="Quick navigation"><a class="btn btn-gold" href="#packages">BEGIN PLANNING</a><a class="btn btn-navy" href="#reviews">Customer reviews</a></nav></header>
 <div class="mobile-content"><main><section class="shell hero" id="home"><section class="photo-home-hero" aria-labelledby="siteHeadline"><div class="photo-hero-copy"><h1 id="siteHeadline"><span>Custom Decorations</span> <span>For</span> <em>Special Celebrations</em></h1><div class="photo-hero-actions"><a class="btn btn-gold" href="#packages">BEGIN PLANNING</a><button class="btn btn-navy" type="button" id="viewCollections" aria-expanded="false" aria-controls="work">VIEW OUR WORK</button></div></div></section><h2 class="collections-heading" id="collectionsHeading" hidden>RivDecor Collections</h2><div class="hero-content"><div class="hero-actions"><a hidden href="assets/rivdecor-montage-clip5-90.mp4" id="workMontageLink" aria-haspopup="dialog">Event montage</a></div></div><figure class="hero-work" id="work" hidden><img src="assets/personalized-event-collage-v2.webp" width="1349" height="795" alt="Fifteen RivDecor setups featuring balloon arches, baby shower backdrops, table styling, and room décor" fetchpriority="high"><img class="hero-work-drapery" src="assets/homepage-blue-drapery.png" alt="White draping framed by blue and white balloons and a floral arch"><img class="hero-work-prom" src="assets/homepage-prom-tile.png" alt="Emerald, black, and gold prom send-off décor"><img class="hero-work-dinner" src="assets/styled-dinner.webp" alt="Green drapery and gold dinner place settings"><div class="mobile-work-grid" role="img" aria-label="Fifteen RivDecor event setups, arranged three across and five rows down"><span style="background-position:0% 0%;"></span><span style="background-image:url(assets/styled-dinner.webp);background-size:cover;background-position:center;"></span><span style="background-position:50% 0%;"></span><span style="background-position:75% 0%;"></span><span style="background-position:100% 0%;"></span><span style="background-image:url(assets/homepage-blue-drapery.png);background-size:cover;background-position:center;"></span><span style="background-position:25% 50%;"></span><span style="background-position:50% 50%;"></span><span style="background-position:75% 50%;"></span><span style="background-position:100% 50%;"></span><span style="background-position:0% 100%;"></span><span style="background-position:25% 100%;"></span><span style="background-position:50% 100%;"></span><span style="background-image:url(assets/homepage-prom-tile.png);background-size:cover;background-position:center;"></span><span style="background-position:100% 100%;"></span></div><div class="hero-work-intro" aria-hidden="true"><span>Book with</span><img src="assets/rivdecor-wordmark.png" alt=""><span>Today</span></div></figure></section>
