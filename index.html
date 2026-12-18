@@ -1724,18 +1724,20 @@ function renderInquiryReview(form,host){
  const eventNames=new Set(['Event type','Photography occasion','Preferred package','Event date','Date certainty','Preferred event timeframe','Estimated guest count','Surprise event','Event ZIP code','Event setting']);
  const contactNames=new Set(['Full name','Email address','Phone number','Preferred contact method']);
  for(const name of new Set(data.keys())){
-  if(!name||name.startsWith('Included in selected package:')||name==='cf-turnstile-response')continue;
+  if(!name||name.startsWith('Included in selected package:')||name==='cf-turnstile-response'||name==='Date certainty')continue;
   const values=data.getAll(name).map(value=>typeof value==='string'?value.trim():'').filter(Boolean);
   if(!values.length)continue;
   let value=values.join(', ');if(name==='Preferred package'&&value==='Special request')value='Create my own';
   if(name==='Event type'&&value==='Engagement')value='Proposal / Engagement party';
   if(name==='Event date'&&/^\d{4}-\d{2}-\d{2}$/.test(value))value=new Date(value+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  const group=eventNames.has(name)?'event':contactNames.has(name)?'contact':/color|styling|vision|theme|add-on|photography|sign|banner|floral|rose|candle|decor|décor|garland|balloon/i.test(name)?'styling':'other';
-  groups[group].push([name==='Preferred package'?'Setup':name,value]);
+  if(name==='Preferred event timeframe'&&data.get('Date certainty')==='Flexible / not sure yet')value+=' — flexible';
+  const group=eventNames.has(name)||/planning type|birthday milestone|graduation level|room celebration|surprise/i.test(name)?'event':contactNames.has(name)?'contact':/venue|consultation|event city|event state|street address|event start time|event end time|type of stay|day-of coordinator/i.test(name)?'other':'styling';
+  const label=['Event date','Preferred event timeframe'].includes(name)?'Preferred date':name==='Preferred package'?'Setup':name;
+  groups[group].push([label,value]);
  }
  host.replaceChildren();
- const missing=[...new Set([...form.querySelectorAll('input,select,textarea')].filter(i=>!i.disabled&&!i.checkValidity()).map(i=>i.name))];if(missing.length){const note=document.createElement('p');note.className='review-missing';note.setAttribute('role','status');note.textContent='Before sending, complete: '+missing.join(', ')+'. Choose Edit details to finish your request.';host.append(note);}
- for(const [key,title] of [['event','Your event'],['contact','Contact'],['styling','Styling & extras'],['other','Other details']]){
+ const missing=[...new Set([...form.querySelectorAll('input,select,textarea')].filter(i=>!i.disabled&&!i.checkValidity()).map(i=>i.name))];if(missing.length){const note=document.createElement('p');note.className='review-missing';note.setAttribute('role','status');const venueMissing=missing.includes('Venue requirements acknowledgment'),remaining=missing.filter(name=>name!=='Venue requirements acknowledgment');note.textContent=(venueMissing?'Please confirm the venue requirements before sending. ':'')+(remaining.length?'Before sending, complete: '+remaining.join(', ')+'. ':'')+'Choose Edit details to finish your request.';host.append(note);}
+ for(const [key,title] of [['event','Your event'],['contact','Contact'],['styling','Your décor'],['other','Venue and consultation']]){
   const rows=groups[key];if(!rows.length)continue;
   const collapsed=key==='styling'||key==='other';const section=document.createElement(collapsed?'details':'section');section.className='answer-group';
   const heading=document.createElement(collapsed?'summary':'h5');heading.textContent=title+(collapsed?' ('+rows.length+')':'');section.append(heading);
