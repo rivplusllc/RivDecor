@@ -2696,7 +2696,7 @@ const heroFrame=document.querySelector('.rh-hero-photo');
 const heroSlides=[
  {file:'styled-dinner-original-chat.webp',label:'Draping and table styling',alt:'Original green draping, flower wall, and styled dinner table'},
  {file:'robot-party-arch-only.png',label:'Robot-themed party',alt:'Original blue, navy, silver, and orange robot balloon arch'},
- {file:'celebrations-baby-shower-original.webp',label:'Baby shower',alt:'Original floral baby shower arch with a teddy bear on a swing'},
+ {file:'baby-shower-homepage-crop.png',fullFile:'celebrations-baby-shower-original.webp',label:'Baby shower',alt:'Pink and white florals framing a teddy bear on a swing'},
  {file:'celebrations-birthday-original.webp',label:'Birthday celebration',alt:'Original gold 25 birthday display with green and ivory balloons'},
  {file:'prom-statement-original.webp',label:'Prom send-off',alt:'Original emerald, black, and gold prom send-off balloon backdrop'}
 ];
@@ -2722,7 +2722,7 @@ heroFrame.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.k
 let heroTouch=null;heroFrame.addEventListener('touchstart',event=>{if(!event.target.closest('button'))heroTouch=[event.touches[0].clientX,event.touches[0].clientY];},{passive:true});heroFrame.addEventListener('touchend',event=>{if(!heroTouch)return;const dx=event.changedTouches[0].clientX-heroTouch[0],dy=event.changedTouches[0].clientY-heroTouch[1];heroTouch=null;if(Math.abs(dx)>50&&Math.abs(dy)<80)manualHeroSlide(heroIndex+(dx<0?1:-1));},{passive:true});heroFrame.addEventListener('touchcancel',()=>heroTouch=null);
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>heroVisible=entries[0].isIntersecting).observe(heroFrame);
 heroMotion.addEventListener('change',event=>{if(event.matches){heroPaused=true;updateHeroControls();}});
-document.getElementById('homepageFullPhoto').onclick=()=>show('<h3 id="modalTitle">'+heroSlides[heroIndex].label+'</h3><img src="assets/'+heroSlides[heroIndex].file+'" alt="'+heroSlides[heroIndex].alt+'" style="display:block;width:100%;height:auto">');
+document.getElementById('homepageFullPhoto').onclick=()=>show('<h3 id="modalTitle">'+heroSlides[heroIndex].label+'</h3><img src="assets/'+(heroSlides[heroIndex].fullFile||heroSlides[heroIndex].file)+'" alt="'+heroSlides[heroIndex].alt+'" style="display:block;width:100%;height:auto">');
 updateHeroControls();startHeroTimer();
 
 const photoTargets='.compare-package-photo,.included-package-photo,.review-event-photo,.hero-work>img';
