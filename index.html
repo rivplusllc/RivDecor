@@ -2603,10 +2603,10 @@ document.getElementById('homepageWorkNav').onclick=event=>{event.preventDefault(
 const heroFrame=document.querySelector('.rh-hero-photo');
 const heroSlides=[
  {file:'styled-dinner-original-chat.webp',label:'Draping and table styling',alt:'Original green draping, flower wall, and styled dinner table'},
+ {file:'robot-party.webp',label:'Robot-themed party',alt:'Original blue, navy, silver, and orange robot balloon arch'},
  {file:'celebrations-baby-shower-original.webp',label:'Baby shower',alt:'Original floral baby shower arch with a teddy bear on a swing'},
  {file:'celebrations-birthday-original.webp',label:'Birthday celebration',alt:'Original gold 25 birthday display with green and ivory balloons'},
- {file:'prom-statement-original.webp',label:'Prom send-off',alt:'Original emerald, black, and gold prom send-off balloon backdrop'},
- {file:'robot-party.webp',label:'Robot-themed party',alt:'Original blue, navy, silver, and orange robot balloon arch'}
+ {file:'prom-statement-original.webp',label:'Prom send-off',alt:'Original emerald, black, and gold prom send-off balloon backdrop'}
 ];
 heroFrame.setAttribute('role','group');heroFrame.setAttribute('aria-roledescription','carousel');heroFrame.setAttribute('aria-label','Original RivDecor event photos');
 const heroImages=heroSlides.map((slide,i)=>{const img=i===0?heroFrame.querySelector('img'):document.createElement('img');img.classList.add('rh-slide');img.classList.toggle('is-active',i===0);img.alt=slide.alt;img.setAttribute('aria-hidden',String(i!==0));if(i){img.src='assets/'+slide.file;img.loading='lazy';img.decoding='async';img.fetchPriority='low';heroFrame.insertBefore(img,heroFrame.firstChild);}return img;});
