@@ -1989,7 +1989,7 @@ function installInteractiveBuilder(form,panel){
  choices(special,'Graduation level','Graduation level',['High school','College','Other']).dataset.condition='graduation';
  input(special,'Age or milestone (optional)','Birthday milestone').closest('label').dataset.condition='birthday';
  input(special,'School colors or prom look (optional)','Prom colors').closest('label').dataset.condition='prom';
- choices(decor,'Which décor would you like? Select all that apply.','Décor selections',['Balloons','Candles','Flowers','Signage','Draping','Shimmer wall','Flower wall','Guest table styling','Cylinder stands','Other','Help me decide'],true).dataset.condition='notHotel';choices(decor,'Which décor would you like?','Hotel room décor',['Custom banner','Photo printouts','Balloons','Flowers','Rose petals','Other'],true).dataset.condition='hotel';
+ choices(decor,'Which décor would you like? Select all that apply.','Décor selections',['Balloons','Candles','Flowers','Signage','Draping','Shimmer wall','Flower wall','Guest table styling','Cylinder stands','Other','Help me decide'],true).dataset.condition='notHotel';choices(decor,'Which décor would you like?','Hotel room décor',['Custom banner','Photo printouts','Balloons','Candles','Flowers','Rose petals','Other'],true).dataset.condition='hotel';
  choices(decor,'Backdrop base height','Base height',['Not applicable','5–10 ft','Higher than 10 ft']).dataset.condition='notHotel';input(decor,'How tall should the backdrop be?','Requested backdrop height').closest('label').dataset.condition='higherBase';
 
  const balloon=document.createElement('fieldset');balloon.className='builder-choice-group';balloon.dataset.condition='balloons';
